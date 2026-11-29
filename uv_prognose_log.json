@@ -1303,6 +1303,13 @@
   }
  },
  "2026-11-29": {
+  "abends": {
+   "gueltig": true,
+   "mess": 0.46,
+   "mess_zeit": "2026-11-29T12:05:00.000Z",
+   "uhr": "23:52",
+   "version": "v7.30"
+  },
   "morgens": {
    "erw": 0.45,
    "erw_roh": 0.33,
@@ -1324,33 +1331,44 @@
    "version": "v7.30"
   }
  },
+ "2026-11-30": {
+  "vortag": {
+   "erw": 0.4,
+   "erw_roh": 0.28,
+   "erw_zeit": "2026-11-30T11:00:00.000Z",
+   "gueltig": true,
+   "klar": 0.68,
+   "uhr": "23:52",
+   "version": "v7.30"
+  }
+ },
  "_auswertung": {
   "hinweis": "ab 10 Tagen: Richtung belastbar, Groesse noch grob",
   "korrektur": {
    "hinweis": "p_fit aus Rohwerten (Morgen + Vortag); p_app = UV_ERW_P in index.html",
-   "n": 74,
+   "n": 76,
    "p_app": 0.6,
    "p_fit": 0.58
   },
   "morgens": {
    "bias": -0.21,
    "bias_pct": -13.7,
-   "mae": 0.26,
-   "n": 40,
+   "mae": 0.25,
+   "n": 41,
    "sd": 0.27
   },
   "morgens_seit_korrektur": {
-   "bias": -0.08,
+   "bias": -0.07,
    "bias_pct": -14.8,
-   "mae": 0.14,
-   "n": 8,
-   "sd": 0.17
+   "mae": 0.12,
+   "n": 9,
+   "sd": 0.16
   },
   "vortag": {
-   "bias": -0.21,
+   "bias": -0.2,
    "bias_pct": -13.3,
-   "mae": 0.27,
-   "n": 34,
+   "mae": 0.26,
+   "n": 35,
    "sd": 0.27
   }
  }
