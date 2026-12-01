@@ -1,6 +1,222 @@
 {
- "stand": "2026-11-01T11:16:47+00:00",
+ "stand": "2026-12-01T22:41:27+00:00",
  "quelle": "https://www.bfs.de/DE/themen/opt/uv/uv-index/aktuelle-tagesverlaeufe/aktuell_node.html",
- "anzahl": 0,
- "stationen": []
+ "anzahl": 43,
+ "stationen": [
+  {
+   "slug": "Andernach",
+   "name": "Andernach",
+   "hoehe_m": 76
+  },
+  {
+   "slug": "Belm-Osnabrueck",
+   "name": "Belm-Osnabrück",
+   "hoehe_m": 103
+  },
+  {
+   "slug": "Berlin",
+   "name": "Berlin",
+   "hoehe_m": 44
+  },
+  {
+   "slug": "Bonn",
+   "name": "Bonn",
+   "hoehe_m": 78
+  },
+  {
+   "slug": "Boesel_B",
+   "name": "Bösel",
+   "hoehe_m": 17
+  },
+  {
+   "slug": "Chieming",
+   "name": "Chieming",
+   "hoehe_m": 551
+  },
+  {
+   "slug": "Cuxhaven_B",
+   "name": "Cuxhaven",
+   "hoehe_m": 3
+  },
+  {
+   "slug": "Dortmund",
+   "name": "Dortmund",
+   "hoehe_m": 86
+  },
+  {
+   "slug": "Duderstadt_B",
+   "name": "Duderstadt",
+   "hoehe_m": 185
+  },
+  {
+   "slug": "Eckernfoerde",
+   "name": "Eckernförde",
+   "hoehe_m": 14
+  },
+  {
+   "slug": "Friedrichshafen",
+   "name": "Friedrichshafen",
+   "hoehe_m": 405
+  },
+  {
+   "slug": "Genthin",
+   "name": "Genthin",
+   "hoehe_m": 35
+  },
+  {
+   "slug": "Giessen-Wettenberg",
+   "name": "Gießen",
+   "hoehe_m": 203
+  },
+  {
+   "slug": "Groemitz",
+   "name": "Grömitz",
+   "hoehe_m": 12
+  },
+  {
+   "slug": "Goerlitz",
+   "name": "Görlitz",
+   "hoehe_m": 238
+  },
+  {
+   "slug": "Hamburg",
+   "name": "Hamburg",
+   "hoehe_m": 46
+  },
+  {
+   "slug": "Hohenpeissenberg",
+   "name": "Hohenpeißenberg",
+   "hoehe_m": 977
+  },
+  {
+   "slug": "Kassel",
+   "name": "Kassel",
+   "hoehe_m": 317
+  },
+  {
+   "slug": "Klippeneck",
+   "name": "Klippeneck",
+   "hoehe_m": 973
+  },
+  {
+   "slug": "Kulmbach",
+   "name": "Kulmbach",
+   "hoehe_m": 305
+  },
+  {
+   "slug": "Langen",
+   "name": "Langen",
+   "hoehe_m": 139
+  },
+  {
+   "slug": "Lindenberg",
+   "name": "Lindenberg",
+   "hoehe_m": 114
+  },
+  {
+   "slug": "Lueneburg",
+   "name": "Lüneburg",
+   "hoehe_m": 47
+  },
+  {
+   "slug": "Melpitz",
+   "name": "Melpitz",
+   "hoehe_m": 86
+  },
+  {
+   "slug": "Muenchen",
+   "name": "München",
+   "hoehe_m": 495
+  },
+  {
+   "slug": "Norderney",
+   "name": "Norderney",
+   "hoehe_m": 4
+  },
+  {
+   "slug": "Salzgitter",
+   "name": "Salzgitter",
+   "hoehe_m": 90
+  },
+  {
+   "slug": "Sankt Augustin",
+   "name": "Sankt Augustin",
+   "hoehe_m": 70
+  },
+  {
+   "slug": "Schauinsland",
+   "name": "Schauinsland",
+   "hoehe_m": 1205
+  },
+  {
+   "slug": "Schneefernerhaus",
+   "name": "Schneefernerhaus",
+   "hoehe_m": 2666
+  },
+  {
+   "slug": "Schweinfurt_Wasserlosen",
+   "name": "Schweinfurt",
+   "hoehe_m": 266
+  },
+  {
+   "slug": "Stuttgart",
+   "name": "Stuttgart",
+   "hoehe_m": 284
+  },
+  {
+   "slug": "Sylt_Tinnum",
+   "name": "Sylt",
+   "hoehe_m": 20
+  },
+  {
+   "slug": "Tholey",
+   "name": "Tholey",
+   "hoehe_m": 386
+  },
+  {
+   "slug": "Todendorf",
+   "name": "Todendorf",
+   "hoehe_m": 5
+  },
+  {
+   "slug": "Waldhof_Falkenstein",
+   "name": "Waldhof",
+   "hoehe_m": 455
+  },
+  {
+   "slug": "Waldmuenchen",
+   "name": "Waldmünchen",
+   "hoehe_m": 499
+  },
+  {
+   "slug": "Wasserkuppe bei Fulda",
+   "name": "Wasserkuppe bei Fulda",
+   "hoehe_m": 921
+  },
+  {
+   "slug": "Weissenburg",
+   "name": "Weissenburg",
+   "hoehe_m": 439
+  },
+  {
+   "slug": "Wurmberg_B",
+   "name": "Wurmberg_B",
+   "hoehe_m": 939
+  },
+  {
+   "slug": "Zingst",
+   "name": "Zingst",
+   "hoehe_m": 5
+  },
+  {
+   "slug": "Zirchow",
+   "name": "Zirchow",
+   "hoehe_m": 30
+  },
+  {
+   "slug": "Fichtelberg",
+   "name": "den Fichtelberg",
+   "hoehe_m": 1216
+  }
+ ]
 }
