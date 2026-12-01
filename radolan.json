@@ -2,7 +2,7 @@
   "datum": "2026-12-01",
   "summe_mm": 0.0,
   "stunden_ok": 18,
-  "stunden_erwartet": 21,
+  "stunden_erwartet": 22,
   "stunden": [
     {
       "stunde": "01:00",
@@ -90,6 +90,11 @@
     {
       "stunde": "21:00",
       "mm": 0.0
+    },
+    {
+      "stunde": "22:00",
+      "mm": null,
+      "status": "noch nicht verfuegbar"
     }
   ],
   "umgebung_3x3": [
@@ -176,7 +181,7 @@
     "datum": "2026-11-29",
     "mm": 1.96
   },
-  "aktualisiert": "2026-12-01T20:37:00+00:00",
+  "aktualisiert": "2026-12-01T21:07:00+00:00",
   "quelle": "DWD RADOLAN-RW (1 km, stationsgeeicht)",
   "methode": "bilinear, 50.6480N 8.6741E",
   "orte": {
@@ -187,7 +192,7 @@
       "datum": "2026-12-01",
       "summe_mm": 0.0,
       "stunden_ok": 18,
-      "stunden_erwartet": 21,
+      "stunden_erwartet": 22,
       "stunden": [
         {
           "stunde": "01:00",
@@ -275,6 +280,11 @@
         {
           "stunde": "21:00",
           "mm": 0.0
+        },
+        {
+          "stunde": "22:00",
+          "mm": null,
+          "status": "noch nicht verfuegbar"
         }
       ],
       "umgebung_3x3": [
@@ -370,7 +380,7 @@
       "datum": "2026-12-01",
       "summe_mm": 0.0,
       "stunden_ok": 18,
-      "stunden_erwartet": 21,
+      "stunden_erwartet": 22,
       "stunden": [
         {
           "stunde": "01:00",
@@ -458,6 +468,11 @@
         {
           "stunde": "21:00",
           "mm": 0.0
+        },
+        {
+          "stunde": "22:00",
+          "mm": null,
+          "status": "noch nicht verfuegbar"
         }
       ],
       "umgebung_3x3": [
@@ -553,7 +568,7 @@
       "datum": "2026-12-01",
       "summe_mm": 0.0,
       "stunden_ok": 18,
-      "stunden_erwartet": 21,
+      "stunden_erwartet": 22,
       "stunden": [
         {
           "stunde": "01:00",
@@ -641,6 +656,11 @@
         {
           "stunde": "21:00",
           "mm": 0.0
+        },
+        {
+          "stunde": "22:00",
+          "mm": null,
+          "status": "noch nicht verfuegbar"
         }
       ],
       "umgebung_3x3": [
