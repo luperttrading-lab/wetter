@@ -1,7 +1,7 @@
 {
   "datum": "2026-12-01",
   "summe_mm": 0.0,
-  "stunden_ok": 19,
+  "stunden_ok": 20,
   "stunden_erwartet": 23,
   "stunden": [
     {
@@ -97,8 +97,7 @@
     },
     {
       "stunde": "23:00",
-      "mm": null,
-      "status": "noch nicht verfuegbar"
+      "mm": 0.0
     }
   ],
   "umgebung_3x3": [
@@ -185,7 +184,7 @@
     "datum": "2026-11-29",
     "mm": 1.96
   },
-  "aktualisiert": "2026-12-01T22:07:01+00:00",
+  "aktualisiert": "2026-12-01T22:37:00+00:00",
   "quelle": "DWD RADOLAN-RW (1 km, stationsgeeicht)",
   "methode": "bilinear, 50.6480N 8.6741E",
   "orte": {
@@ -195,7 +194,7 @@
       "lon": 8.6740943,
       "datum": "2026-12-01",
       "summe_mm": 0.0,
-      "stunden_ok": 19,
+      "stunden_ok": 20,
       "stunden_erwartet": 23,
       "stunden": [
         {
@@ -291,8 +290,7 @@
         },
         {
           "stunde": "23:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.0
         }
       ],
       "umgebung_3x3": [
@@ -387,7 +385,7 @@
       "lon": 8.6226918,
       "datum": "2026-12-01",
       "summe_mm": 0.0,
-      "stunden_ok": 19,
+      "stunden_ok": 20,
       "stunden_erwartet": 23,
       "stunden": [
         {
@@ -483,8 +481,7 @@
         },
         {
           "stunde": "23:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.0
         }
       ],
       "umgebung_3x3": [
@@ -578,8 +575,8 @@
       "lat": 53.5941,
       "lon": 7.2066,
       "datum": "2026-12-01",
-      "summe_mm": 0.0,
-      "stunden_ok": 19,
+      "summe_mm": 0.2,
+      "stunden_ok": 20,
       "stunden_erwartet": 23,
       "stunden": [
         {
@@ -675,8 +672,7 @@
         },
         {
           "stunde": "23:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.2
         }
       ],
       "umgebung_3x3": [
@@ -686,7 +682,7 @@
               755,
               331
             ],
-            "mm": 0.0,
+            "mm": 0.2,
             "eigenes": false
           },
           {
@@ -694,7 +690,7 @@
               755,
               332
             ],
-            "mm": 0.0,
+            "mm": 0.2,
             "eigenes": false
           },
           {
@@ -702,7 +698,7 @@
               755,
               333
             ],
-            "mm": 0.0,
+            "mm": 0.2,
             "eigenes": false
           }
         ],
@@ -712,7 +708,7 @@
               754,
               331
             ],
-            "mm": 0.0,
+            "mm": 0.2,
             "eigenes": false
           },
           {
@@ -720,7 +716,7 @@
               754,
               332
             ],
-            "mm": 0.0,
+            "mm": 0.2,
             "eigenes": true
           },
           {
@@ -728,7 +724,7 @@
               754,
               333
             ],
-            "mm": 0.0,
+            "mm": 0.2,
             "eigenes": false
           }
         ],
@@ -738,7 +734,7 @@
               753,
               331
             ],
-            "mm": 0.0,
+            "mm": 0.2,
             "eigenes": false
           },
           {
@@ -746,7 +742,7 @@
               753,
               332
             ],
-            "mm": 0.0,
+            "mm": 0.2,
             "eigenes": false
           },
           {
@@ -754,14 +750,14 @@
               753,
               333
             ],
-            "mm": 0.0,
+            "mm": 0.2,
             "eigenes": false
           }
         ]
       ],
       "letzter_regen": {
-        "datum": "2026-11-29",
-        "mm": 5.9
+        "datum": "2026-12-01",
+        "mm": 0.2
       },
       "methode": "bilinear, 53.5941N 7.2066E"
     }
