@@ -1,7 +1,7 @@
 {
- "stand": "2026-12-02",
+ "stand": "2026-12-03",
  "tage": 60,
- "paare": 2653,
+ "paare": 2547,
  "regel": "Faktor = Median(Stationssumme / Radarsumme) je Stunde, Klasse nach der Radarrate, ab 30 Paaren; gezaehlt werden nur Stunden mit mindestens 0.2 mm an der Station - darunter loest die Kippwaage nicht auf und der Quotient waere Quantisierungsrauschen (Feld \"roh\": Paare ohne diese Bedingung)",
  "klassen": {
   "niesel": {
@@ -19,57 +19,57 @@
  },
  "faktor": {
   "niesel": {
-   "paare": 446,
-   "roh": 1979,
-   "faktor": 1.84,
-   "q25": 1.07,
+   "paare": 435,
+   "roh": 1930,
+   "faktor": 1.88,
+   "q25": 1.11,
    "q75": 3.64,
    "mess_median": 0.4,
-   "radar_median": 0.23
+   "radar_median": 0.22
   },
   "leicht": {
-   "paare": 472,
-   "roh": 532,
-   "faktor": 1.01,
-   "q25": 0.66,
-   "q75": 1.41,
+   "paare": 439,
+   "roh": 492,
+   "faktor": 1.02,
+   "q25": 0.68,
+   "q75": 1.43,
    "mess_median": 1.0,
-   "radar_median": 0.94
+   "radar_median": 0.9
   },
   "regen": {
-   "paare": 77,
-   "roh": 78,
-   "faktor": 0.79,
-   "q25": 0.57,
-   "q75": 1.09,
-   "mess_median": 2.8,
-   "radar_median": 3.45
+   "paare": 58,
+   "roh": 59,
+   "faktor": 0.77,
+   "q25": 0.55,
+   "q75": 0.99,
+   "mess_median": 2.4,
+   "radar_median": 3.29
   },
   "_radar_blind": {
-   "faelle": 64,
-   "von": 2653,
+   "faelle": 66,
+   "von": 2547,
    "mm_median": 0.1
   },
   "_boden_trocken": {
    "bis_0_1": {
-    "stunden": 1110,
-    "boden_trocken": 934,
+    "stunden": 1094,
+    "boden_trocken": 922,
     "anteil": 0.84
    },
    "0_1_bis_0_25": {
-    "stunden": 543,
-    "boden_trocken": 291,
-    "anteil": 0.54
+    "stunden": 529,
+    "boden_trocken": 278,
+    "anteil": 0.53
    },
    "0_25_bis_0_5": {
-    "stunden": 326,
-    "boden_trocken": 71,
+    "stunden": 307,
+    "boden_trocken": 67,
     "anteil": 0.22
    },
    "ab_0_5": {
-    "stunden": 610,
-    "boden_trocken": 39,
-    "anteil": 0.06
+    "stunden": 551,
+    "boden_trocken": 36,
+    "anteil": 0.07
    }
   }
  }
