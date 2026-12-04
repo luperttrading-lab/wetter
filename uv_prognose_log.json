@@ -1421,6 +1421,17 @@
   }
  },
  "2026-12-04": {
+  "morgens": {
+   "erw": 0.32,
+   "erw_roh": 0.21,
+   "erw_tag": 0.32,
+   "erw_zeit": "2026-12-04T11:15:34.727Z",
+   "gueltig": true,
+   "klar": 0.63,
+   "mess": null,
+   "uhr": "02:25",
+   "version": "v7.30"
+  },
   "vortag": {
    "erw": 0.35,
    "erw_roh": 0.24,
