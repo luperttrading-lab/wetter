@@ -10,12 +10,12 @@
     },
     {
       "stunde": "02:00",
-      "mm": 0.0
+      "mm": null,
+      "fehler": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of "
     },
     {
       "stunde": "03:00",
-      "mm": null,
-      "status": "noch nicht verfuegbar"
+      "mm": 0.0
     }
   ],
   "umgebung_3x3": [
@@ -102,7 +102,7 @@
     "datum": "2026-12-03",
     "mm": 2.9
   },
-  "aktualisiert": "2026-12-04T02:07:00+00:00",
+  "aktualisiert": "2026-12-04T02:37:00+00:00",
   "quelle": "DWD RADOLAN-RW (1 km, stationsgeeicht)",
   "methode": "bilinear, 50.6480N 8.6741E",
   "orte": {
@@ -121,12 +121,12 @@
         },
         {
           "stunde": "02:00",
-          "mm": 0.0
+          "mm": null,
+          "fehler": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of "
         },
         {
           "stunde": "03:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.0
         }
       ],
       "umgebung_3x3": [
@@ -230,12 +230,12 @@
         },
         {
           "stunde": "02:00",
-          "mm": 0.0
+          "mm": null,
+          "fehler": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of "
         },
         {
           "stunde": "03:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.0
         }
       ],
       "umgebung_3x3": [
@@ -339,12 +339,12 @@
         },
         {
           "stunde": "02:00",
-          "mm": 0.0
+          "mm": null,
+          "fehler": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of "
         },
         {
           "stunde": "03:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.0
         }
       ],
       "umgebung_3x3": [
