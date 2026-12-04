@@ -2,7 +2,7 @@
   "datum": "2026-12-04",
   "summe_mm": 0.0,
   "stunden_ok": 10,
-  "stunden_erwartet": 11,
+  "stunden_erwartet": 12,
   "stunden": [
     {
       "stunde": "01:00",
@@ -46,6 +46,11 @@
     },
     {
       "stunde": "11:00",
+      "mm": null,
+      "status": "noch nicht verfuegbar"
+    },
+    {
+      "stunde": "12:00",
       "mm": null,
       "status": "noch nicht verfuegbar"
     }
@@ -134,7 +139,7 @@
     "datum": "2026-12-03",
     "mm": 2.9
   },
-  "aktualisiert": "2026-12-04T10:37:01+00:00",
+  "aktualisiert": "2026-12-04T11:07:01+00:00",
   "quelle": "DWD RADOLAN-RW (1 km, stationsgeeicht)",
   "methode": "bilinear, 50.6480N 8.6741E",
   "orte": {
@@ -145,7 +150,7 @@
       "datum": "2026-12-04",
       "summe_mm": 0.0,
       "stunden_ok": 10,
-      "stunden_erwartet": 11,
+      "stunden_erwartet": 12,
       "stunden": [
         {
           "stunde": "01:00",
@@ -189,6 +194,11 @@
         },
         {
           "stunde": "11:00",
+          "mm": null,
+          "status": "noch nicht verfuegbar"
+        },
+        {
+          "stunde": "12:00",
           "mm": null,
           "status": "noch nicht verfuegbar"
         }
@@ -286,7 +296,7 @@
       "datum": "2026-12-04",
       "summe_mm": 0.0,
       "stunden_ok": 10,
-      "stunden_erwartet": 11,
+      "stunden_erwartet": 12,
       "stunden": [
         {
           "stunde": "01:00",
@@ -330,6 +340,11 @@
         },
         {
           "stunde": "11:00",
+          "mm": null,
+          "status": "noch nicht verfuegbar"
+        },
+        {
+          "stunde": "12:00",
           "mm": null,
           "status": "noch nicht verfuegbar"
         }
@@ -427,7 +442,7 @@
       "datum": "2026-12-04",
       "summe_mm": 0.0,
       "stunden_ok": 10,
-      "stunden_erwartet": 11,
+      "stunden_erwartet": 12,
       "stunden": [
         {
           "stunde": "01:00",
@@ -471,6 +486,11 @@
         },
         {
           "stunde": "11:00",
+          "mm": null,
+          "status": "noch nicht verfuegbar"
+        },
+        {
+          "stunde": "12:00",
           "mm": null,
           "status": "noch nicht verfuegbar"
         }
