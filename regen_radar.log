@@ -1,4 +1,4 @@
-Radar-Eichung an den Bodenmessern, 04.12.2026 21:36 UTC
+Radar-Eichung an den Bodenmessern, 05.12.2026 09:43 UTC
   Giessen/Wettenberg        0 Paare  (GIESSEN)
   Frankfurt/Main            0 Paare  (FRANKFURT/M)
   Kassel                    0 Paare  (SCHAUENBURG-ELGERSH.)
@@ -7,10 +7,10 @@ Radar-Eichung an den Bodenmessern, 04.12.2026 21:36 UTC
   Muenster/Osnabrueck       0 Paare  (MUENSTER/OSNABR.)
   Hamburg-Fuhlsbuettel      0 Paare  (HAMBURG-FU.)
   Bremen                    0 Paare  (BREMEN)
-  Hannover                  0 Paare  (HANNOVER)
+  Hannover                  1 Paare  (HANNOVER)
   Berlin-Tegel              0 Paare  (BERLIN-TEGEL)
   Leipzig/Halle             0 Paare  (LEIPZIG/SCHKEUDITZ)
-  Dresden-Klotzsche         0 Paare  (DRESDEN/FLUGHAFEN)
+  Dresden-Klotzsche         2 Paare  (DRESDEN/FLUGHAFEN)
   Erfurt-Weimar             0 Paare  (ERFURT)
   Nuernberg                 0 Paare  (NUERNBERG)
   Muenchen-Flughafen        0 Paare  (MUENCHEN-FL.)
@@ -19,17 +19,17 @@ Radar-Eichung an den Bodenmessern, 04.12.2026 21:36 UTC
   Trier-Petrisberg          0 Paare  (TRIER)
   Saarbruecken              0 Paare  (SAARBRUECKEN)
   Freiburg                  0 Paare  (FREIBURG)
-gesammelt: 0 Paare
+gesammelt: 3 Paare
 
 Klasse     Paare    roh   Faktor      25 %      75 %     Messung       Radar
-niesel       433   1915     1.88      1.11      3.64     0.40 mm     0.22 mm
+niesel       433   1916     1.88      1.11      3.64     0.40 mm     0.22 mm
 leicht       431    483     1.02      0.68      1.43     1.00 mm     0.90 mm
 regen         58     59     0.77      0.55      0.99     2.40 mm     3.29 mm
 
-Radar sah nichts, Station mass etwas: 65 von 2522 Paaren (Median 0.10 mm)
+Radar sah nichts, Station mass etwas: 65 von 2523 Paaren (Median 0.10 mm)
 Umgekehrt - Radar sah etwas, am Boden kam nichts an:
   Radarsumme bis  0 1      1085 Stunden, davon 916 trocken (84 %)
-  Radarsumme 0 1 bis  0 25 524 Stunden, davon 274 trocken (52 %)
+  Radarsumme 0 1 bis  0 25 525 Stunden, davon 275 trocken (52 %)
   Radarsumme 0 25 bis  0 5 306 Stunden, davon  67 trocken (22 %)
   Radarsumme ab 0 5        542 Stunden, davon  35 trocken (6 %)
-regen-radar.json geschrieben (3 von 3 Klassen belegt, 60 Tage, 2522 Paare)
+regen-radar.json geschrieben (3 von 3 Klassen belegt, 60 Tage, 2523 Paare)
