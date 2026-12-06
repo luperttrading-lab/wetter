@@ -4452,6 +4452,15 @@ unten drunter klein den Taupunkt - genau umgekehrt wie jetzt"): Kachel `taupunkt
 weiter) zeigt "FEUCHTE / 78 % / Taupunkt -4,0°", im Pool "Luftfeuchte / Taupunkt". Ohne Feuchtewert wie bisher der Taupunkt als
 Wert. Beschriftung "Feuchte" statt "Luftfeuchte": "LUFTFEUCHTE" (11 Zeichen) wurde bei 375 pt auf 10 px verkleinert und brach bei
 320 pt um. Gemessen (`e/t733.py`): 393/375 pt einzeilig, 320 pt bricht "Taupunkt -4,0°" um wie Wind und Luftdruck daneben.
+v7.31 (Nutzer 06.12., Bild Bangkok: "die lokale Uhrzeit klein irgendwo oben hinschreiben, wenn es nicht die eigene
+Uhrzeit ist"): Bis v7.30 stand nur der Versatz "Ortszeit +6 h" am ENDE der Stationszeile und wurde bei langen Stationsnamen
+abgeschnitten ("Ortszeit +..."). Jetzt steht die Uhrzeit des Orts VORN, fett: "Ortszeit 22:39 (+6 h) · Flughafen Bangkok
+(VTBD) · 21,2 km" (`stationSchreiben`, `tzVersatzTxt` ersetzt `tzSuffix`), abgeschnitten wird hinten (bei 393 pt die
+Entfernung). Nur wenn die Zone des Orts von der des Geraets abweicht (`tzFremd`); zu Hause unveraendert. `ortszeitTakt` (alle
+5 s geprueft, schreibt nur bei neuer Minute, auch beim Zurueckkehren in die App) haelt sie aktuell. Flughafen-Zeile ohne Hoehe
+ueber `st.dataset.mh`. Beim Scrollen (Himmel) ersetzt weiter "29° | Klar" die Zeile - dort steht keine Uhrzeit. Geprueft
+(`e/t731.py`, `e/t731c.py`): Bangkok 393/320 pt Himmel und hell, New York (-6 h), Neu-Delhi (+4,5 h), Erlental ohne Ortszeit,
+Uhr 3 min vorgedreht -> 22:39/22:40/22:42.
 v5.26 (Nutzer: "auf Regen jetzt tippen soll das Diagramm oben aufgehen, nicht nach
 unten verweisen"): `regen.gross()` -> `kzNowGross(_kz.nowcast)`: die 25 Radarschritte
 gross, FESTE Skala 1/2/5/10... mm/h (nicht relativ zur Spitze wie in Kachel und

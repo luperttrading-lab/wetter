@@ -664,6 +664,9 @@ html.dunkel .fc-row.far{opacity:.68}
    unter den Knoepfen durch) und endet vor der Version; was auch dann nicht passt, wird gekuerzt. */
 header .place{min-width:0}
 header .place small{white-space:nowrap;width:max-content;max-width:calc(100vw - 100px);overflow:hidden;text-overflow:ellipsis}
+/* v7.31: Ortszeit vorn in der Stationszeile, etwas kraeftiger als der Rest */
+header .place small .ortz{font-weight:700;color:var(--ink);opacity:.92}
+html:root.himmel header .place small .ortz{color:#fff;opacity:1}
 #kopfMenuHg{position:fixed;left:0;top:0;right:0;bottom:0;z-index:394;display:none}
 #kopfMenuHg.an{display:block}
 #kopfMenu{position:fixed;z-index:395;min-width:248px;max-width:calc(100vw - 24px);background:#fff;color:#1c1c1e;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.06);padding:6px;display:none;text-shadow:none}
@@ -2746,7 +2749,7 @@ function hiAnzeigen(){
           <span class="ico-refresh"></span>
         </div>
       </div>
-      <span class="ver">v7.30</span>
+      <span class="ver">v7.31</span>
     </div>
   </header>
 
@@ -4483,9 +4486,9 @@ function render(rows,all,src,demo){
     {const st=el("stationTxt");
      if(_met&&METAR.st){   /* v6.83 */
        st.dataset.basis="Flughafen "+METAR.st.name+" ("+METAR.st.id+") · "+METAR.st.km.toLocaleString("de-DE",{maximumFractionDigits:1})+" km";
-       st.textContent=st.dataset.basis+tzSuffix();}
-     else{st.dataset.basis=(demo?"Demo":(_ot==="forecast"?"MOSMIX-Prognose":"Live"))+(src.dwd_station_id?" · DWD "+src.dwd_station_id:_nm)+(dist?" · "+dist:"");
-     st.textContent=st.dataset.basis+hoeheSuffix()+tzSuffix();}}} // v2.28 / v2.71 Ortszeit / v2.94 Hoehe
+       st.dataset.mh="1";stationSchreiben(st,st.dataset.basis);}
+     else{delete st.dataset.mh;st.dataset.basis=(demo?"Demo":(_ot==="forecast"?"MOSMIX-Prognose":"Live"))+(src.dwd_station_id?" · DWD "+src.dwd_station_id:_nm)+(dist?" · "+dist:"");
+     stationSchreiben(st,st.dataset.basis+hoeheSuffix());}}} // v2.28 / v2.71 Ortszeit / v2.94 Hoehe
 
   // aktuelle Werte (Snapshot)
   const wind=cur.wind_speed!=null?cur.wind_speed:latestOf(messAll,"wind_speed");
@@ -14089,16 +14092,36 @@ function hoeheSuffix(){
   if(_hoehe==null)return "";
   return " \u00b7 "+_hoehe.toLocaleString("de-DE")+"\u202fm \u00fc.\u202fNN";
 }
-function tzSuffix(){
+/* v7.31 (Nutzer 06.12., Bild Bangkok: "die lokale Uhrzeit klein irgendwo oben hinschreiben, wenn es nicht die eigene
+   Uhrzeit ist"): Bis v7.30 stand nur der Versatz "Ortszeit +6 h" AM ENDE der Stationszeile - bei langen Stationsnamen
+   ("Flughafen Bangkok (VTBD) · 22,1 km") abgeschnitten ("Ortszeit +..."). Jetzt steht die UHRZEIT des Orts VORN:
+   "Ortszeit 22:35 (+6 h) · Flughafen ..." - abgeschnitten wird hinten. Nur wenn die Zone des Orts von der des Geraets
+   abweicht (tzFremd); zu Hause aendert sich nichts. Aufgefrischt zur vollen Minute (ortszeitTakt). */
+function tzVersatzTxt(){
   const d=tzUnterschiedMin(); if(!d)return "";
   const h=d/60, vz=h>0?"+":"\u2212";
   const betrag=Math.abs(h)%1===0?String(Math.abs(h)):Math.abs(h).toFixed(1).replace(".",",");
-  return " \u00b7 Ortszeit "+vz+betrag+"\u202fh";
+  return vz+betrag+"\u202fh";
+}
+function stationSchreiben(st,rest){
+  const v=tzVersatzTxt();st.textContent="";
+  if(v){const b=document.createElement("span");b.className="ortz";
+    b.textContent="Ortszeit "+dtfS("de-DE",{timeZone:TZ,hour:"2-digit",minute:"2-digit"},Date.now());
+    st.appendChild(b);st.appendChild(document.createTextNode(" ("+v+")"+(rest?" \u00b7 ":"")));}
+  if(rest)st.appendChild(document.createTextNode(rest));
 }
 function zeitzoneAnzeigen(){
   const st=el("stationTxt"); if(!st)return;
-  const b=st.dataset.basis; if(b!=null)st.textContent=b+hoeheSuffix()+tzSuffix();
+  const b=st.dataset.basis; if(b!=null)stationSchreiben(st,b+(st.dataset.mh?"":hoeheSuffix()));   /* mh: Flughafen-Zeile ohne Hoehe (v6.83) */
 }
+var _ortzMin=-1;
+function ortszeitTakt(){
+  if(!tzFremd())return;
+  const m=Math.floor(Date.now()/60000);if(m===_ortzMin)return;_ortzMin=m;
+  try{zeitzoneAnzeigen();}catch(e){}
+}
+setInterval(ortszeitTakt,5000);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")ortszeitTakt();});
 
 function loadExtras(){
   try{renderAirGrid(null);}catch(e){console.warn("airgrid",e);}   // Mond sofort, Rest folgt
