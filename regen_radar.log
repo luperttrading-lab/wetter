@@ -1,4 +1,4 @@
-Radar-Eichung an den Bodenmessern, 06.12.2026 21:27 UTC
+Radar-Eichung an den Bodenmessern, 07.12.2026 10:28 UTC
   Giessen/Wettenberg        0 Paare  (GIESSEN)
   Frankfurt/Main            0 Paare  (FRANKFURT/M)
   Kassel                    0 Paare  (SCHAUENBURG-ELGERSH.)
@@ -22,14 +22,14 @@ Radar-Eichung an den Bodenmessern, 06.12.2026 21:27 UTC
 gesammelt: 2 Paare
 
 Klasse     Paare    roh   Faktor      25 %      75 %     Messung       Radar
-niesel       433   1904     1.88      1.11      3.64     0.40 mm     0.22 mm
-leicht       431    482     1.02      0.68      1.43     1.00 mm     0.90 mm
+niesel       432   1904     1.88      1.11      3.75     0.40 mm     0.22 mm
+leicht       431    481     1.02      0.68      1.43     1.00 mm     0.90 mm
 regen         57     58     0.77      0.57      0.99     2.40 mm     3.26 mm
 
-Radar sah nichts, Station mass etwas: 65 von 2509 Paaren (Median 0.10 mm)
+Radar sah nichts, Station mass etwas: 63 von 2506 Paaren (Median 0.10 mm)
 Umgekehrt - Radar sah etwas, am Boden kam nichts an:
-  Radarsumme bis  0 1      1077 Stunden, davon 908 trocken (84 %)
-  Radarsumme 0 1 bis  0 25 523 Stunden, davon 273 trocken (52 %)
-  Radarsumme 0 25 bis  0 5 304 Stunden, davon  65 trocken (21 %)
-  Radarsumme ab 0 5        540 Stunden, davon  35 trocken (6 %)
-regen-radar.json geschrieben (3 von 3 Klassen belegt, 60 Tage, 2509 Paare)
+  Radarsumme bis  0 1      1079 Stunden, davon 910 trocken (84 %)
+  Radarsumme 0 1 bis  0 25 522 Stunden, davon 272 trocken (52 %)
+  Radarsumme 0 25 bis  0 5 303 Stunden, davon  65 trocken (21 %)
+  Radarsumme ab 0 5        539 Stunden, davon  35 trocken (6 %)
+regen-radar.json geschrieben (3 von 3 Klassen belegt, 60 Tage, 2506 Paare)
