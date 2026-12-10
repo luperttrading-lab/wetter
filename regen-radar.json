@@ -1,7 +1,7 @@
 {
- "stand": "2026-12-09",
+ "stand": "2026-12-10",
  "tage": 60,
- "paare": 2595,
+ "paare": 2527,
  "regel": "Faktor = Median(Stationssumme / Radarsumme) je Stunde, Klasse nach der Radarrate, ab 30 Paaren; gezaehlt werden nur Stunden mit mindestens 0.2 mm an der Station - darunter loest die Kippwaage nicht auf und der Quotient waere Quantisierungsrauschen (Feld \"roh\": Paare ohne diese Bedingung)",
  "klassen": {
   "niesel": {
@@ -19,55 +19,55 @@
  },
  "faktor": {
   "niesel": {
-   "paare": 465,
-   "roh": 1973,
-   "faktor": 1.94,
+   "paare": 460,
+   "roh": 1939,
+   "faktor": 2.0,
    "q25": 1.11,
-   "q75": 3.75,
+   "q75": 4.0,
    "mess_median": 0.4,
-   "radar_median": 0.22
+   "radar_median": 0.21
   },
   "leicht": {
-   "paare": 442,
-   "roh": 494,
+   "paare": 414,
+   "roh": 465,
    "faktor": 1.01,
    "q25": 0.67,
    "q75": 1.41,
    "mess_median": 1.0,
-   "radar_median": 0.89
+   "radar_median": 0.9
   },
   "regen": {
-   "paare": 56,
-   "roh": 57,
-   "faktor": 0.79,
-   "q25": 0.58,
-   "q75": 1.01,
-   "mess_median": 2.5,
-   "radar_median": 3.25
+   "paare": 50,
+   "roh": 51,
+   "faktor": 0.77,
+   "q25": 0.57,
+   "q75": 0.96,
+   "mess_median": 2.4,
+   "radar_median": 3.29
   },
   "_radar_blind": {
-   "faelle": 71,
-   "von": 2595,
+   "faelle": 72,
+   "von": 2527,
    "mm_median": 0.1
   },
   "_boden_trocken": {
    "bis_0_1": {
-    "stunden": 1116,
-    "boden_trocken": 932,
-    "anteil": 0.84
+    "stunden": 1107,
+    "boden_trocken": 918,
+    "anteil": 0.83
    },
    "0_1_bis_0_25": {
-    "stunden": 548,
-    "boden_trocken": 281,
+    "stunden": 532,
+    "boden_trocken": 271,
     "anteil": 0.51
    },
    "0_25_bis_0_5": {
-    "stunden": 309,
+    "stunden": 300,
     "boden_trocken": 64,
     "anteil": 0.21
    },
    "ab_0_5": {
-    "stunden": 551,
+    "stunden": 516,
     "boden_trocken": 37,
     "anteil": 0.07
    }
