@@ -1,8 +1,8 @@
 {
   "datum": "2026-12-13",
   "summe_mm": 2.0,
-  "stunden_ok": 17,
-  "stunden_erwartet": 17,
+  "stunden_ok": 16,
+  "stunden_erwartet": 18,
   "stunden": [
     {
       "stunde": "01:00",
@@ -50,7 +50,8 @@
     },
     {
       "stunde": "12:00",
-      "mm": 0.0
+      "mm": null,
+      "fehler": "Remote end closed connection without response"
     },
     {
       "stunde": "13:00",
@@ -71,6 +72,11 @@
     {
       "stunde": "17:00",
       "mm": 0.0
+    },
+    {
+      "stunde": "18:00",
+      "mm": null,
+      "status": "noch nicht verfuegbar"
     }
   ],
   "umgebung_3x3": [
@@ -157,7 +163,7 @@
     "datum": "2026-12-13",
     "mm": 2.0
   },
-  "aktualisiert": "2026-12-13T16:37:00+00:00",
+  "aktualisiert": "2026-12-13T17:07:00+00:00",
   "quelle": "DWD RADOLAN-RW (1 km, stationsgeeicht)",
   "methode": "bilinear, 50.6480N 8.6741E",
   "orte": {
@@ -167,8 +173,8 @@
       "lon": 8.6740943,
       "datum": "2026-12-13",
       "summe_mm": 2.0,
-      "stunden_ok": 17,
-      "stunden_erwartet": 17,
+      "stunden_ok": 16,
+      "stunden_erwartet": 18,
       "stunden": [
         {
           "stunde": "01:00",
@@ -216,7 +222,8 @@
         },
         {
           "stunde": "12:00",
-          "mm": 0.0
+          "mm": null,
+          "fehler": "Remote end closed connection without response"
         },
         {
           "stunde": "13:00",
@@ -237,6 +244,11 @@
         {
           "stunde": "17:00",
           "mm": 0.0
+        },
+        {
+          "stunde": "18:00",
+          "mm": null,
+          "status": "noch nicht verfuegbar"
         }
       ],
       "umgebung_3x3": [
@@ -331,8 +343,8 @@
       "lon": 8.6226918,
       "datum": "2026-12-13",
       "summe_mm": 1.4,
-      "stunden_ok": 17,
-      "stunden_erwartet": 17,
+      "stunden_ok": 16,
+      "stunden_erwartet": 18,
       "stunden": [
         {
           "stunde": "01:00",
@@ -380,7 +392,8 @@
         },
         {
           "stunde": "12:00",
-          "mm": 0.0
+          "mm": null,
+          "fehler": "Remote end closed connection without response"
         },
         {
           "stunde": "13:00",
@@ -401,6 +414,11 @@
         {
           "stunde": "17:00",
           "mm": 0.0
+        },
+        {
+          "stunde": "18:00",
+          "mm": null,
+          "status": "noch nicht verfuegbar"
         }
       ],
       "umgebung_3x3": [
@@ -494,9 +512,9 @@
       "lat": 53.5941,
       "lon": 7.2066,
       "datum": "2026-12-13",
-      "summe_mm": 12.63,
-      "stunden_ok": 17,
-      "stunden_erwartet": 17,
+      "summe_mm": 12.48,
+      "stunden_ok": 16,
+      "stunden_erwartet": 18,
       "stunden": [
         {
           "stunde": "01:00",
@@ -544,7 +562,8 @@
         },
         {
           "stunde": "12:00",
-          "mm": 0.15
+          "mm": null,
+          "fehler": "Remote end closed connection without response"
         },
         {
           "stunde": "13:00",
@@ -565,6 +584,11 @@
         {
           "stunde": "17:00",
           "mm": 0.1
+        },
+        {
+          "stunde": "18:00",
+          "mm": null,
+          "status": "noch nicht verfuegbar"
         }
       ],
       "umgebung_3x3": [
@@ -574,7 +598,7 @@
               755,
               331
             ],
-            "mm": 15.3,
+            "mm": 14.8,
             "eigenes": false
           },
           {
@@ -582,7 +606,7 @@
               755,
               332
             ],
-            "mm": 15.9,
+            "mm": 15.4,
             "eigenes": false
           },
           {
@@ -590,7 +614,7 @@
               755,
               333
             ],
-            "mm": 14.7,
+            "mm": 14.2,
             "eigenes": false
           }
         ],
@@ -600,7 +624,7 @@
               754,
               331
             ],
-            "mm": 11.7,
+            "mm": 11.4,
             "eigenes": false
           },
           {
@@ -608,7 +632,7 @@
               754,
               332
             ],
-            "mm": 12.9,
+            "mm": 12.8,
             "eigenes": true
           },
           {
@@ -616,7 +640,7 @@
               754,
               333
             ],
-            "mm": 12.2,
+            "mm": 12.0,
             "eigenes": false
           }
         ],
@@ -626,7 +650,7 @@
               753,
               331
             ],
-            "mm": 14.7,
+            "mm": 14.4,
             "eigenes": false
           },
           {
@@ -634,7 +658,7 @@
               753,
               332
             ],
-            "mm": 14.8,
+            "mm": 14.5,
             "eigenes": false
           },
           {
@@ -642,14 +666,14 @@
               753,
               333
             ],
-            "mm": 15.2,
+            "mm": 15.1,
             "eigenes": false
           }
         ]
       ],
       "letzter_regen": {
         "datum": "2026-12-13",
-        "mm": 12.63
+        "mm": 12.48
       },
       "methode": "bilinear, 53.5941N 7.2066E"
     }
