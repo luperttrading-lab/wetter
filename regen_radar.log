@@ -1,35 +1,35 @@
-Radar-Eichung an den Bodenmessern, 14.12.2026 16:18 UTC
-  Giessen/Wettenberg        4 Paare  (GIESSEN)
-  Frankfurt/Main            4 Paare  (FRANKFURT/M)
-  Kassel                    4 Paare  (SCHAUENBURG-ELGERSH.)
-  Koeln/Bonn                3 Paare  (KOELN/BONN)
-  Dortmund                  4 Paare  (WALTROP-ABDINGHOF)
-  Muenster/Osnabrueck       4 Paare  (MUENSTER/OSNABR.)
-  Hamburg-Fuhlsbuettel      4 Paare  (HAMBURG-FU.)
-  Bremen                    4 Paare  (BREMEN)
-  Hannover                  4 Paare  (HANNOVER)
-  Berlin-Tegel              2 Paare  (BERLIN-TEGEL)
-  Leipzig/Halle             4 Paare  (LEIPZIG/SCHKEUDITZ)
+Radar-Eichung an den Bodenmessern, 15.12.2026 14:47 UTC
+  Giessen/Wettenberg        0 Paare  (GIESSEN)
+  Frankfurt/Main            0 Paare  (FRANKFURT/M)
+  Kassel                    0 Paare  (SCHAUENBURG-ELGERSH.)
+  Koeln/Bonn                0 Paare  (KOELN/BONN)
+  Dortmund                  1 Paare  (WALTROP-ABDINGHOF)
+  Muenster/Osnabrueck       1 Paare  (MUENSTER/OSNABR.)
+  Hamburg-Fuhlsbuettel      1 Paare  (HAMBURG-FU.)
+  Bremen                    1 Paare  (BREMEN)
+  Hannover                  1 Paare  (HANNOVER)
+  Berlin-Tegel              3 Paare  (BERLIN-TEGEL)
+  Leipzig/Halle             1 Paare  (LEIPZIG/SCHKEUDITZ)
   Dresden-Klotzsche         2 Paare  (DRESDEN/FLUGHAFEN)
-  Erfurt-Weimar             4 Paare  (ERFURT)
-  Nuernberg                 4 Paare  (NUERNBERG)
-  Muenchen-Flughafen        4 Paare  (MUENCHEN-FL.)
+  Erfurt-Weimar             2 Paare  (ERFURT)
+  Nuernberg                 0 Paare  (NUERNBERG)
+  Muenchen-Flughafen        0 Paare  (MUENCHEN-FL.)
   Stuttgart-Echterdingen    0 Paare  (STUTTGART-ECHT.)
-  Karlsruhe/Rheinstetten    3 Paare  (RHEINSTETTEN)
-  Trier-Petrisberg          2 Paare  (TRIER)
-  Saarbruecken              1 Paare  (SAARBRUECKEN)
-  Freiburg                  1 Paare  (FREIBURG)
-gesammelt: 62 Paare
+  Karlsruhe/Rheinstetten    0 Paare  (RHEINSTETTEN)
+  Trier-Petrisberg          0 Paare  (TRIER)
+  Saarbruecken              0 Paare  (SAARBRUECKEN)
+  Freiburg                  0 Paare  (FREIBURG)
+gesammelt: 13 Paare
 
 Klasse     Paare    roh   Faktor      25 %      75 %     Messung       Radar
-niesel       470   1895     1.84      1.06      3.67     0.30 mm     0.21 mm
-leicht       411    463     1.01      0.67      1.41     1.00 mm     0.90 mm
+niesel       467   1859     1.82      1.05      3.64     0.30 mm     0.22 mm
+leicht       410    461     1.00      0.67      1.41     1.00 mm     0.90 mm
 regen         50     51     0.77      0.57      0.96     2.40 mm     3.29 mm
 
-Radar sah nichts, Station mass etwas: 73 von 2482 Paaren (Median 0.10 mm)
+Radar sah nichts, Station mass etwas: 72 von 2443 Paaren (Median 0.10 mm)
 Umgekehrt - Radar sah etwas, am Boden kam nichts an:
-  Radarsumme bis  0 1      1050 Stunden, davon 873 trocken (83 %)
-  Radarsumme 0 1 bis  0 25 536 Stunden, davon 270 trocken (50 %)
-  Radarsumme 0 25 bis  0 5 309 Stunden, davon  61 trocken (20 %)
-  Radarsumme ab 0 5        514 Stunden, davon  37 trocken (7 %)
-regen-radar.json geschrieben (3 von 3 Klassen belegt, 60 Tage, 2482 Paare)
+  Radarsumme bis  0 1      1023 Stunden, davon 849 trocken (83 %)
+  Radarsumme 0 1 bis  0 25 528 Stunden, davon 263 trocken (50 %)
+  Radarsumme 0 25 bis  0 5 308 Stunden, davon  60 trocken (19 %)
+  Radarsumme ab 0 5        512 Stunden, davon  36 trocken (7 %)
+regen-radar.json geschrieben (3 von 3 Klassen belegt, 60 Tage, 2443 Paare)
