@@ -1731,6 +1731,19 @@
    "version": "v7.31"
   }
  },
+ "2026-12-17": {
+  "morgens": {
+   "erw": 0.31,
+   "erw_roh": 0.22,
+   "erw_tag": 0.31,
+   "erw_zeit": "2026-12-17T11:04:31.989Z",
+   "gueltig": true,
+   "klar": 0.53,
+   "mess": null,
+   "uhr": "00:14",
+   "version": "v7.31"
+  }
+ },
  "_auswertung": {
   "hinweis": "ab 10 Tagen: Richtung belastbar, Groesse noch grob",
   "korrektur": {
