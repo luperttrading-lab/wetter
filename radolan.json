@@ -1,8 +1,8 @@
 {
   "datum": "2026-12-16",
   "summe_mm": 0.0,
-  "stunden_ok": 8,
-  "stunden_erwartet": 8,
+  "stunden_ok": 9,
+  "stunden_erwartet": 10,
   "stunden": [
     {
       "stunde": "01:00",
@@ -35,6 +35,15 @@
     {
       "stunde": "08:00",
       "mm": 0.0
+    },
+    {
+      "stunde": "09:00",
+      "mm": 0.0
+    },
+    {
+      "stunde": "10:00",
+      "mm": null,
+      "status": "noch nicht verfuegbar"
     }
   ],
   "umgebung_3x3": [
@@ -121,7 +130,7 @@
     "datum": "2026-12-14",
     "mm": 1.08
   },
-  "aktualisiert": "2026-12-16T07:37:00+00:00",
+  "aktualisiert": "2026-12-16T09:13:59+00:00",
   "quelle": "DWD RADOLAN-RW (1 km, stationsgeeicht)",
   "methode": "bilinear, 50.6480N 8.6741E",
   "orte": {
@@ -131,8 +140,8 @@
       "lon": 8.6740943,
       "datum": "2026-12-16",
       "summe_mm": 0.0,
-      "stunden_ok": 8,
-      "stunden_erwartet": 8,
+      "stunden_ok": 9,
+      "stunden_erwartet": 10,
       "stunden": [
         {
           "stunde": "01:00",
@@ -165,6 +174,15 @@
         {
           "stunde": "08:00",
           "mm": 0.0
+        },
+        {
+          "stunde": "09:00",
+          "mm": 0.0
+        },
+        {
+          "stunde": "10:00",
+          "mm": null,
+          "status": "noch nicht verfuegbar"
         }
       ],
       "umgebung_3x3": [
@@ -259,8 +277,8 @@
       "lon": 8.6226918,
       "datum": "2026-12-16",
       "summe_mm": 0.0,
-      "stunden_ok": 8,
-      "stunden_erwartet": 8,
+      "stunden_ok": 9,
+      "stunden_erwartet": 10,
       "stunden": [
         {
           "stunde": "01:00",
@@ -293,6 +311,15 @@
         {
           "stunde": "08:00",
           "mm": 0.0
+        },
+        {
+          "stunde": "09:00",
+          "mm": 0.0
+        },
+        {
+          "stunde": "10:00",
+          "mm": null,
+          "status": "noch nicht verfuegbar"
         }
       ],
       "umgebung_3x3": [
@@ -387,8 +414,8 @@
       "lon": 7.2066,
       "datum": "2026-12-16",
       "summe_mm": 0.21,
-      "stunden_ok": 8,
-      "stunden_erwartet": 8,
+      "stunden_ok": 9,
+      "stunden_erwartet": 10,
       "stunden": [
         {
           "stunde": "01:00",
@@ -421,6 +448,15 @@
         {
           "stunde": "08:00",
           "mm": 0.0
+        },
+        {
+          "stunde": "09:00",
+          "mm": 0.0
+        },
+        {
+          "stunde": "10:00",
+          "mm": null,
+          "status": "noch nicht verfuegbar"
         }
       ],
       "umgebung_3x3": [
