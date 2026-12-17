@@ -1,4 +1,4 @@
-Radar-Eichung an den Bodenmessern, 16.12.2026 21:54 UTC
+Radar-Eichung an den Bodenmessern, 17.12.2026 07:43 UTC
   Giessen/Wettenberg        0 Paare  (GIESSEN)
   Frankfurt/Main            0 Paare  (FRANKFURT/M)
   Kassel                    0 Paare  (SCHAUENBURG-ELGERSH.)
@@ -6,7 +6,7 @@ Radar-Eichung an den Bodenmessern, 16.12.2026 21:54 UTC
   Dortmund                  0 Paare  (WALTROP-ABDINGHOF)
   Muenster/Osnabrueck       0 Paare  (MUENSTER/OSNABR.)
   Hamburg-Fuhlsbuettel      0 Paare  (HAMBURG-FU.)
-  Bremen                    0 Paare  (BREMEN)
+  Bremen                    1 Paare  (BREMEN)
   Hannover                  0 Paare  (HANNOVER)
   Berlin-Tegel              0 Paare  (BERLIN-TEGEL)
   Leipzig/Halle             0 Paare  (LEIPZIG/SCHKEUDITZ)
@@ -19,17 +19,17 @@ Radar-Eichung an den Bodenmessern, 16.12.2026 21:54 UTC
   Trier-Petrisberg          0 Paare  (TRIER)
   Saarbruecken              0 Paare  (SAARBRUECKEN)
   Freiburg                  0 Paare  (FREIBURG)
-gesammelt: 0 Paare
+gesammelt: 1 Paare
 
 Klasse     Paare    roh   Faktor      25 %      75 %     Messung       Radar
-niesel       465   1852     1.82      1.05      3.33     0.30 mm     0.22 mm
+niesel       465   1853     1.82      1.05      3.33     0.30 mm     0.22 mm
 leicht       409    460     1.00      0.67      1.40     1.00 mm     0.90 mm
 regen         50     51     0.77      0.57      0.96     2.40 mm     3.29 mm
 
-Radar sah nichts, Station mass etwas: 68 von 2431 Paaren (Median 0.10 mm)
+Radar sah nichts, Station mass etwas: 66 von 2430 Paaren (Median 0.10 mm)
 Umgekehrt - Radar sah etwas, am Boden kam nichts an:
-  Radarsumme bis  0 1      1018 Stunden, davon 845 trocken (83 %)
+  Radarsumme bis  0 1      1019 Stunden, davon 846 trocken (83 %)
   Radarsumme 0 1 bis  0 25 527 Stunden, davon 262 trocken (50 %)
   Radarsumme 0 25 bis  0 5 307 Stunden, davon  60 trocken (20 %)
   Radarsumme ab 0 5        511 Stunden, davon  36 trocken (7 %)
-regen-radar.json geschrieben (3 von 3 Klassen belegt, 60 Tage, 2431 Paare)
+regen-radar.json geschrieben (3 von 3 Klassen belegt, 60 Tage, 2430 Paare)
