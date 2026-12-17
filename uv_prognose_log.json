@@ -1732,6 +1732,13 @@
   }
  },
  "2026-12-17": {
+  "abends": {
+   "gueltig": true,
+   "mess": 0.17,
+   "mess_zeit": "2026-12-17T11:55:00.000Z",
+   "uhr": "21:45",
+   "version": "v7.31"
+  },
   "morgens": {
    "erw": 0.31,
    "erw_roh": 0.22,
@@ -1748,7 +1755,7 @@
   "hinweis": "ab 10 Tagen: Richtung belastbar, Groesse noch grob",
   "korrektur": {
    "hinweis": "p_fit aus Rohwerten (Morgen + Vortag); p_app = UV_ERW_P in index.html",
-   "n": 95,
+   "n": 96,
    "p_app": 0.6,
    "p_fit": 0.58
   },
@@ -1756,14 +1763,14 @@
    "bias": -0.16,
    "bias_pct": -13.9,
    "mae": 0.21,
-   "n": 51,
+   "n": 52,
    "sd": 0.26
   },
   "morgens_seit_korrektur": {
-   "bias": -0.02,
+   "bias": -0.01,
    "bias_pct": -15.7,
    "mae": 0.1,
-   "n": 19,
+   "n": 20,
    "sd": 0.13
   },
   "vortag": {
