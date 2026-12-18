@@ -1,7 +1,7 @@
 {
   "datum": "2026-12-18",
   "summe_mm": 0.0,
-  "stunden_ok": 11,
+  "stunden_ok": 12,
   "stunden_erwartet": 12,
   "stunden": [
     {
@@ -50,8 +50,7 @@
     },
     {
       "stunde": "12:00",
-      "mm": null,
-      "status": "noch nicht verfuegbar"
+      "mm": 0.0
     }
   ],
   "umgebung_3x3": [
@@ -138,7 +137,7 @@
     "datum": "2026-12-17",
     "mm": 0.1
   },
-  "aktualisiert": "2026-12-18T11:07:01+00:00",
+  "aktualisiert": "2026-12-18T11:37:00+00:00",
   "quelle": "DWD RADOLAN-RW (1 km, stationsgeeicht)",
   "methode": "bilinear, 50.6480N 8.6741E",
   "orte": {
@@ -148,7 +147,7 @@
       "lon": 8.6740943,
       "datum": "2026-12-18",
       "summe_mm": 0.0,
-      "stunden_ok": 11,
+      "stunden_ok": 12,
       "stunden_erwartet": 12,
       "stunden": [
         {
@@ -197,8 +196,7 @@
         },
         {
           "stunde": "12:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.0
         }
       ],
       "umgebung_3x3": [
@@ -292,8 +290,8 @@
       "lat": 50.5055647,
       "lon": 8.6226918,
       "datum": "2026-12-18",
-      "summe_mm": 0.0,
-      "stunden_ok": 11,
+      "summe_mm": 0.02,
+      "stunden_ok": 12,
       "stunden_erwartet": 12,
       "stunden": [
         {
@@ -342,8 +340,7 @@
         },
         {
           "stunde": "12:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.02
         }
       ],
       "umgebung_3x3": [
@@ -353,7 +350,7 @@
               393,
               419
             ],
-            "mm": 0.0,
+            "mm": 0.1,
             "eigenes": false
           },
           {
@@ -361,7 +358,7 @@
               393,
               420
             ],
-            "mm": 0.0,
+            "mm": 0.1,
             "eigenes": false
           },
           {
@@ -405,7 +402,7 @@
               391,
               419
             ],
-            "mm": 0.0,
+            "mm": 0.1,
             "eigenes": false
           },
           {
@@ -427,8 +424,8 @@
         ]
       ],
       "letzter_regen": {
-        "datum": "2026-12-17",
-        "mm": 0.1
+        "datum": "2026-12-18",
+        "mm": 0.02
       },
       "methode": "bilinear, 50.5056N 8.6227E"
     },
@@ -438,7 +435,7 @@
       "lon": 7.2066,
       "datum": "2026-12-18",
       "summe_mm": 0.0,
-      "stunden_ok": 11,
+      "stunden_ok": 12,
       "stunden_erwartet": 12,
       "stunden": [
         {
@@ -487,8 +484,7 @@
         },
         {
           "stunde": "12:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.0
         }
       ],
       "umgebung_3x3": [
