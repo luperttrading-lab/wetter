@@ -38,12 +38,12 @@
     },
     {
       "stunde": "09:00",
-      "mm": 0.3
+      "mm": null,
+      "fehler": "Remote end closed connection without response"
     },
     {
       "stunde": "10:00",
-      "mm": null,
-      "status": "noch nicht verfuegbar"
+      "mm": 0.3
     }
   ],
   "umgebung_3x3": [
@@ -95,7 +95,7 @@
           409,
           426
         ],
-        "mm": 0.7,
+        "mm": 0.5,
         "eigenes": false
       }
     ],
@@ -130,7 +130,7 @@
     "datum": "2026-12-19",
     "mm": 0.51
   },
-  "aktualisiert": "2026-12-19T09:07:00+00:00",
+  "aktualisiert": "2026-12-19T09:37:00+00:00",
   "quelle": "DWD RADOLAN-RW (1 km, stationsgeeicht)",
   "methode": "bilinear, 50.6480N 8.6741E",
   "orte": {
@@ -177,12 +177,12 @@
         },
         {
           "stunde": "09:00",
-          "mm": 0.3
+          "mm": null,
+          "fehler": "Remote end closed connection without response"
         },
         {
           "stunde": "10:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.3
         }
       ],
       "umgebung_3x3": [
@@ -234,7 +234,7 @@
               409,
               426
             ],
-            "mm": 0.7,
+            "mm": 0.5,
             "eigenes": false
           }
         ],
@@ -276,7 +276,7 @@
       "lat": 50.5055647,
       "lon": 8.6226918,
       "datum": "2026-12-19",
-      "summe_mm": 0.45,
+      "summe_mm": 0.61,
       "stunden_ok": 9,
       "stunden_erwartet": 10,
       "stunden": [
@@ -314,12 +314,12 @@
         },
         {
           "stunde": "09:00",
-          "mm": 0.05
+          "mm": null,
+          "fehler": "Remote end closed connection without response"
         },
         {
           "stunde": "10:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.21
         }
       ],
       "umgebung_3x3": [
@@ -329,7 +329,7 @@
               393,
               419
             ],
-            "mm": 0.3,
+            "mm": 0.5,
             "eigenes": false
           },
           {
@@ -337,7 +337,7 @@
               393,
               420
             ],
-            "mm": 0.5,
+            "mm": 0.7,
             "eigenes": false
           },
           {
@@ -345,7 +345,7 @@
               393,
               421
             ],
-            "mm": 0.6,
+            "mm": 0.8,
             "eigenes": false
           }
         ],
@@ -355,7 +355,7 @@
               392,
               419
             ],
-            "mm": 0.5,
+            "mm": 0.6,
             "eigenes": false
           },
           {
@@ -363,7 +363,7 @@
               392,
               420
             ],
-            "mm": 0.5,
+            "mm": 0.6,
             "eigenes": true
           },
           {
@@ -371,7 +371,7 @@
               392,
               421
             ],
-            "mm": 0.3,
+            "mm": 0.5,
             "eigenes": false
           }
         ],
@@ -381,7 +381,7 @@
               391,
               419
             ],
-            "mm": 0.3,
+            "mm": 0.5,
             "eigenes": false
           },
           {
@@ -389,7 +389,7 @@
               391,
               420
             ],
-            "mm": 0.3,
+            "mm": 0.5,
             "eigenes": false
           },
           {
@@ -397,14 +397,14 @@
               391,
               421
             ],
-            "mm": 0.3,
+            "mm": 0.5,
             "eigenes": false
           }
         ]
       ],
       "letzter_regen": {
         "datum": "2026-12-19",
-        "mm": 0.45
+        "mm": 0.61
       },
       "methode": "bilinear, 50.5056N 8.6227E"
     },
@@ -451,12 +451,12 @@
         },
         {
           "stunde": "09:00",
-          "mm": 0.0
+          "mm": null,
+          "fehler": "Remote end closed connection without response"
         },
         {
           "stunde": "10:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.0
         }
       ],
       "umgebung_3x3": [
