@@ -1,7 +1,7 @@
 {
   "datum": "2026-12-19",
   "summe_mm": 2.45,
-  "stunden_ok": 13,
+  "stunden_ok": 14,
   "stunden_erwartet": 14,
   "stunden": [
     {
@@ -58,8 +58,7 @@
     },
     {
       "stunde": "14:00",
-      "mm": null,
-      "status": "noch nicht verfuegbar"
+      "mm": 0.0
     }
   ],
   "umgebung_3x3": [
@@ -146,7 +145,7 @@
     "datum": "2026-12-19",
     "mm": 2.45
   },
-  "aktualisiert": "2026-12-19T13:07:01+00:00",
+  "aktualisiert": "2026-12-19T13:37:00+00:00",
   "quelle": "DWD RADOLAN-RW (1 km, stationsgeeicht)",
   "methode": "bilinear, 50.6480N 8.6741E",
   "orte": {
@@ -156,7 +155,7 @@
       "lon": 8.6740943,
       "datum": "2026-12-19",
       "summe_mm": 2.45,
-      "stunden_ok": 13,
+      "stunden_ok": 14,
       "stunden_erwartet": 14,
       "stunden": [
         {
@@ -213,8 +212,7 @@
         },
         {
           "stunde": "14:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.0
         }
       ],
       "umgebung_3x3": [
@@ -308,8 +306,8 @@
       "lat": 50.5055647,
       "lon": 8.6226918,
       "datum": "2026-12-19",
-      "summe_mm": 2.73,
-      "stunden_ok": 13,
+      "summe_mm": 2.74,
+      "stunden_ok": 14,
       "stunden_erwartet": 14,
       "stunden": [
         {
@@ -366,8 +364,7 @@
         },
         {
           "stunde": "14:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.01
         }
       ],
       "umgebung_3x3": [
@@ -393,7 +390,7 @@
               393,
               421
             ],
-            "mm": 3.2,
+            "mm": 3.3,
             "eigenes": false
           }
         ],
@@ -452,7 +449,7 @@
       ],
       "letzter_regen": {
         "datum": "2026-12-19",
-        "mm": 2.73
+        "mm": 2.74
       },
       "methode": "bilinear, 50.5056N 8.6227E"
     },
@@ -462,7 +459,7 @@
       "lon": 7.2066,
       "datum": "2026-12-19",
       "summe_mm": 0.05,
-      "stunden_ok": 13,
+      "stunden_ok": 14,
       "stunden_erwartet": 14,
       "stunden": [
         {
@@ -519,8 +516,7 @@
         },
         {
           "stunde": "14:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.0
         }
       ],
       "umgebung_3x3": [
