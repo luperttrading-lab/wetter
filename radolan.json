@@ -1,7 +1,7 @@
 {
   "datum": "2026-12-19",
   "summe_mm": 0.81,
-  "stunden_ok": 10,
+  "stunden_ok": 9,
   "stunden_erwartet": 11,
   "stunden": [
     {
@@ -10,7 +10,8 @@
     },
     {
       "stunde": "02:00",
-      "mm": 0.0
+      "mm": null,
+      "fehler": "Remote end closed connection without response"
     },
     {
       "stunde": "03:00",
@@ -134,7 +135,7 @@
     "datum": "2026-12-19",
     "mm": 0.81
   },
-  "aktualisiert": "2026-12-19T10:07:01+00:00",
+  "aktualisiert": "2026-12-19T10:07:56+00:00",
   "quelle": "DWD RADOLAN-RW (1 km, stationsgeeicht)",
   "methode": "bilinear, 50.6480N 8.6741E",
   "orte": {
@@ -144,7 +145,7 @@
       "lon": 8.6740943,
       "datum": "2026-12-19",
       "summe_mm": 0.81,
-      "stunden_ok": 10,
+      "stunden_ok": 9,
       "stunden_erwartet": 11,
       "stunden": [
         {
@@ -153,7 +154,8 @@
         },
         {
           "stunde": "02:00",
-          "mm": 0.0
+          "mm": null,
+          "fehler": "Remote end closed connection without response"
         },
         {
           "stunde": "03:00",
@@ -285,7 +287,7 @@
       "lon": 8.6226918,
       "datum": "2026-12-19",
       "summe_mm": 0.67,
-      "stunden_ok": 10,
+      "stunden_ok": 9,
       "stunden_erwartet": 11,
       "stunden": [
         {
@@ -294,7 +296,8 @@
         },
         {
           "stunde": "02:00",
-          "mm": 0.0
+          "mm": null,
+          "fehler": "Remote end closed connection without response"
         },
         {
           "stunde": "03:00",
@@ -426,7 +429,7 @@
       "lon": 7.2066,
       "datum": "2026-12-19",
       "summe_mm": 0.0,
-      "stunden_ok": 10,
+      "stunden_ok": 9,
       "stunden_erwartet": 11,
       "stunden": [
         {
@@ -435,7 +438,8 @@
         },
         {
           "stunde": "02:00",
-          "mm": 0.0
+          "mm": null,
+          "fehler": "Remote end closed connection without response"
         },
         {
           "stunde": "03:00",
