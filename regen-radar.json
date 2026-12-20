@@ -1,7 +1,7 @@
 {
- "stand": "2026-12-19",
+ "stand": "2026-12-20",
  "tage": 60,
- "paare": 2506,
+ "paare": 2436,
  "regel": "Faktor = Median(Stationssumme / Radarsumme) je Stunde, Klasse nach der Radarrate, ab 30 Paaren; gezaehlt werden nur Stunden mit mindestens 0.2 mm an der Station - darunter loest die Kippwaage nicht auf und der Quotient waere Quantisierungsrauschen (Feld \"roh\": Paare ohne diese Bedingung)",
  "klassen": {
   "niesel": {
@@ -19,57 +19,57 @@
  },
  "faktor": {
   "niesel": {
-   "paare": 436,
-   "roh": 1939,
-   "faktor": 1.82,
+   "paare": 420,
+   "roh": 1896,
+   "faktor": 1.76,
    "q25": 1.05,
    "q75": 3.33,
    "mess_median": 0.3,
-   "radar_median": 0.21
+   "radar_median": 0.22
   },
   "leicht": {
-   "paare": 400,
-   "roh": 456,
-   "faktor": 1.0,
-   "q25": 0.63,
-   "q75": 1.4,
+   "paare": 386,
+   "roh": 439,
+   "faktor": 0.99,
+   "q25": 0.61,
+   "q75": 1.37,
    "mess_median": 0.9,
-   "radar_median": 0.86
+   "radar_median": 0.87
   },
   "regen": {
-   "paare": 48,
-   "roh": 49,
-   "faktor": 0.79,
-   "q25": 0.58,
-   "q75": 1.01,
-   "mess_median": 2.5,
-   "radar_median": 3.29
+   "paare": 44,
+   "roh": 45,
+   "faktor": 0.82,
+   "q25": 0.62,
+   "q75": 1.04,
+   "mess_median": 2.65,
+   "radar_median": 3.33
   },
   "_radar_blind": {
-   "faelle": 62,
-   "von": 2506,
+   "faelle": 56,
+   "von": 2436,
    "mm_median": 0.1
   },
   "_boden_trocken": {
    "bis_0_1": {
-    "stunden": 1095,
-    "boden_trocken": 923,
-    "anteil": 0.84
+    "stunden": 1062,
+    "boden_trocken": 899,
+    "anteil": 0.85
    },
    "0_1_bis_0_25": {
-    "stunden": 540,
-    "boden_trocken": 288,
-    "anteil": 0.53
+    "stunden": 534,
+    "boden_trocken": 287,
+    "anteil": 0.54
    },
    "0_25_bis_0_5": {
-    "stunden": 304,
-    "boden_trocken": 70,
+    "stunden": 300,
+    "boden_trocken": 69,
     "anteil": 0.23
    },
    "ab_0_5": {
-    "stunden": 505,
-    "boden_trocken": 39,
-    "anteil": 0.08
+    "stunden": 484,
+    "boden_trocken": 36,
+    "anteil": 0.07
    }
   }
  }
