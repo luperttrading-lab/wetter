@@ -1456,6 +1456,7 @@ html:root .place small{font-weight:500;color:var(--faint)}
 html:root .act-btn{background:transparent;border-color:transparent;box-shadow:none}
 html:root .hero{border-color:transparent;background:var(--card)}
 html:root .hero::after{display:none}
+.temp .ca{font-style:normal;font-size:.7em;opacity:.55;margin-right:.03em}   /* v7.35: ~ vor der geschaetzten Temperatur */
 html:root .badge{background:none;border:0;padding:0;color:var(--muted);font-weight:600}
 html:root .badge::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#34c759;margin-right:6px;vertical-align:1px}
 html:root .badge.demo::before{background:#e0a81f}
@@ -2764,7 +2765,7 @@ function hiAnzeigen(){
           <span class="ico-refresh"></span>
         </div>
       </div>
-      <span class="ver">v7.34</span>
+      <span class="ver">v7.35</span>
     </div>
   </header>
 
@@ -4319,12 +4320,16 @@ async function load(silent){
     if(!all.length)throw new Error("Keine Messwerte im Zeitfenster.");
     isDemo=false; fullRows=all; chartRows=sorted; chartInit=false; stripInit=false; stripUserScrolled=false;
     ["live","warn","radar","regen","tage"].forEach(sanftAuf);
+    szStart(srcs);szAnwenden();   // v7.35: Schaetzung vom letzten Mal, bis die neue da ist
     if(ANS.e!=null&&Date.now()-ANS.t<MESS_VOR_MIN*6e4)anschlussAnwenden();   // v7.34: stilles Auffrischen - nicht erst die rohen Werte zeigen
     render(all.slice(-WINDOW_HOURS),all,obsSrc,false);
     sanftAuf("anschluss");
+    const _szP=szLaden().catch(function(e){console.warn("Schaetzung",e&&e.message);});   // v7.35, laeuft neben der Live-Messung
+    let _szN=false;
+    SZ.nach=function(){const g=szAnwenden();return anschluss(srcs,obsSrc).then(function(){if((anschlussAnwenden()|g)&&fullRows&&fullRows.length)render(fullRows.slice(-WINDOW_HOURS),fullRows,window._lastSrc||obsSrc,false);kzRender();});};
     tryCurrent(obsSrc).then(function(){sanftZu("live");},function(){sanftZu("live");})
-      .then(function(){return anschluss(srcs,obsSrc);}).catch(function(e){console.warn("anschluss",e&&e.message);})
-      .then(function(){if(anschlussAnwenden()&&fullRows&&fullRows.length)render(fullRows.slice(-WINDOW_HOURS),fullRows,window._lastSrc||obsSrc,false);kzRender();})
+      .then(function(){return _szP;}).then(function(){_szN=szAnwenden();return anschluss(srcs,obsSrc);}).catch(function(e){console.warn("anschluss",e&&e.message);})
+      .then(function(){if((anschlussAnwenden()|_szN)&&fullRows&&fullRows.length)render(fullRows.slice(-WINDOW_HOURS),fullRows,window._lastSrc||obsSrc,false);kzRender();})
       .catch(function(e){console.warn("anschluss",e&&e.message);}).then(function(){sanftZu("anschluss");});
     /* v6.83: keine Bright-Sky-Messung juenger als MESS_VOR_MIN -> Flughafen-Messung (METAR) holen */
     {let _lm=null;for(let i=all.length-1;i>=0;i--){if(!all[i]._fc){_lm=all[i];break;}}
@@ -4398,8 +4403,9 @@ async function anschluss(srcs,obsSrc){
   const tM=new Date(m.timestamp).getTime();if(!(Date.now()-tM<=MESS_VOR_MIN*6e4))return;
   const fcR=(chartRows||[]).find(r=>r._fc);if(!fcR)return;
   /* Station der Messung: Stundenzeilen nennen bei Bright Sky eine Ersatzquelle je Feld */
-  const qi=(m.fallback_source_ids&&m.fallback_source_ids.temperature)||m.source_id,Q=m._tQ||(qi!=null&&srcs.find(s=>s.id===qi))||obsSrc;
-  const F=srcs.find(s=>s.id===fcR.source_id);if(!Q||!F)return;
+  const qi=(m.fallback_source_ids&&m.fallback_source_ids.temperature)||m.source_id;let Q=m._tQ||(qi!=null&&srcs.find(s=>s.id===qi))||obsSrc;
+  const F=srcs.find(s=>s.id===fcR.source_id);if(m._tM!==undefined&&F)Q=F;   // v7.35: Schaetzwert gegen die Vorhersage des Orts (1 h 0,95 -> 0,78 statt 0,87)
+  if(!Q||!F)return;
   const km=_kmAbstand(Q.lat,Q.lon,F.lat,F.lon);if(!(km<=ANS_MAX_KM))return;
   let id=null;
   if(km<1||(Q.wmo_station_id&&Q.wmo_station_id===F.wmo_station_id))id=F.id;
@@ -4420,8 +4426,93 @@ async function anschluss(srcs,obsSrc){
   ANS.t=tM;ANS.ort=Q===F||km<1||id===F.id?"":String(Q.station_name||"");}
 function anschlussTxt(){
   if(ANS.e==null)return "Gerade ohne Anschluss – es gibt hier keine frische Messung mit passender Vorhersage.";
-  const e=ANS.e,b=Math.abs(e)<.05?"Die Messung liegt genau auf der Vorhersage":"Die Messung liegt "+fmt1(Math.abs(e))+"° "+(e>0?"über":"unter")+" der Vorhersage";
+  const _w=SZ.an?"Der Schätzwert":"Die Messung",e=ANS.e,b=Math.abs(e)<.05?_w+" liegt genau auf der Vorhersage":_w+" liegt "+fmt1(Math.abs(e))+"° "+(e>0?"über":"unter")+" der Vorhersage";
   return b+(ANS.ort?" (Station "+ANS.ort.toLowerCase().replace(/(^|[\s\-\/])\S/g,m=>m.toUpperCase())+")":"")+". Der Unterschied geht in die nächsten Stunden ein: nach 1 Stunde noch 87 %, nach 3 Stunden 65 %, nach 7 Stunden 37 %.";}
+/* ===== v7.35 GESCHAETZTE TEMPERATUR (Nutzer 21.12., Norden: "zeig fuer Norden oben den geschaetzten Wert an") =====
+   Steht die naechste Temperaturstation SZ_KM oder weiter weg (Norden: Norderney 13,6 km, eine Insel), zeigt die App nicht deren Messung,
+   sondern eine Schaetzung fuer den Ort: gewichtetes Mittel (1/Abstand^2) der bis zu vier naechsten Stationen, jede um den Unterschied
+   Ort - Station im Gelaende verschoben (Open-Meteo, dieselbe Stunde): T = OM(Ort) + Summe w * (Messung - OM(Station)).
+   GEPRUEFT an 51 norddeutschen Stationen, 22.11.-20.12.2026, jede einmal weggelassen, naechste Station >= 12 km (35 360 Stunden):
+   naechste Messung 0,63 Grad daneben, nur gewichtetes Mittel 0,49, mit Open-Meteo 0,39 (Kueste 0,74 / 0,59 / 0,43), besser an 51 von 51.
+   Vorsichtige Grenze mit der Open-Meteo-Vorhersage vom VORTAG (die kennt die weggelassene Station sicher nicht): 0,47 / Kueste 0,53.
+   Taupunkt genauso (Kueste 0,74 -> 0,51).
+   VERWORFEN: "Messung + Unterschied der DWD-Vorhersagen Ort - Station" (dem Nutzer am 21.12. so angekuendigt, 5,2 Grad fuer Norden):
+   MOSMIX-Punkte MIT Messung werden laufend nachgezogen, Punkte ohne (Norden-Leybuchtpolder) nicht. Am 21.12. 22 UTC massen alle vier
+   Stationen ringsum 6,4-6,6 Grad, der Punkt sagte 4,9. Ohne Open-Meteo gilt das reine Mittel, wenn die Stationen aehnlich hoch liegen. */
+var SZ={an:false,E:{},L:null,st:[],q:null,om:false,t:0};
+const SZ_KM=12,SZ_UMKREIS=50000,SZ_N=4,SZ_FLACH=60,SZ_FRISCH=15*6e4,SZ_OM_MS=3*36e5;
+function szName(n){return String(n||"").toLowerCase().replace(/(^|[\s\-\/])\S/g,m=>m.toUpperCase());}
+function szKey(){return LAT.toFixed(3)+"/"+LON.toFixed(3);}
+function szLesen(){try{return JSON.parse(localStorage.getItem("ortSzCache")||"{}")||{};}catch(e){return {};}}
+function szMerken(x){try{const a=szLesen();a[szKey()]=x;const k=Object.keys(a).sort((p,q)=>a[q].t-a[p].t);k.slice(4).forEach(y=>delete a[y]);localStorage.setItem("ortSzCache",JSON.stringify(a));}catch(e){}}
+/* Station, die die Temperatur der letzten gemessenen Stundenzeile liefert (Bright Sky ergaenzt fehlende Felder je Feld) */
+function szQuelle(srcs){
+  let m=null;for(let i=(fullRows||[]).length-1;i>=0;i--){if(!fullRows[i]._fc){m=fullRows[i];break;}}
+  if(!m)return null;const id=(m.fallback_source_ids&&m.fallback_source_ids.temperature)||m.source_id;
+  return srcs.find(q=>q.id===id)||null;}
+function szSetzen(x){SZ.E=x.E;SZ.L=x.L;SZ.st=x.st;SZ.om=!!x.om;SZ.t=x.t;SZ.an=!!x.L;}
+function szStart(srcs){
+  SZ.an=false;SZ.q=szQuelle(srcs);const q=SZ.q;
+  if(isDemo||!q||!(_kmAbstand(LAT,LON,q.lat,q.lon)>=SZ_KM)){SZ.q=null;return;}
+  const x=szLesen()[szKey()];if(x&&x.L&&x.q===(q.wmo_station_id||q.dwd_station_id)&&Date.now()-x.t<3*36e5)szSetzen(x);}
+async function szLaden(){
+  const q=SZ.q;if(!q)return false;
+  const alt=szLesen()[szKey()]||{};if(SZ.an&&Date.now()-SZ.t<SZ_FRISCH)return false;
+  const jetzt=Date.now(),von=Math.floor(jetzt/36e5)*36e5-(CHART_PAST_H+2)*36e5,iso=t=>new Date(t).toISOString().slice(0,16)+"Z";
+  const j=await fetchJSON("https://api.brightsky.dev/sources?lat="+LAT+"&lon="+LON+"&max_dist="+SZ_UMKREIS,8000);
+  const L=[];(j.sources||[]).filter(s=>s.wmo_station_id&&/^(current|synop)$/.test(s.observation_type||"")&&jetzt-Date.parse(s.last_record)<4*36e5)
+    .sort((a,b)=>a.distance-b.distance).forEach(s=>{if(!L.some(x=>x.w===s.wmo_station_id||_kmAbstand(x.la,x.lo,s.lat,s.lon)<2))L.push({w:s.wmo_station_id,n:szName(s.station_name),la:s.lat,lo:s.lon,h:s.height,km:Math.max(1,_kmAbstand(LAT,LON,s.lat,s.lon))});});
+  /* Stationen ohne Thermometer (Leybuchtpolder, Dornum: nur Regen) stehen auch in der Liste - einmal erkannt, zaehlen sie eine Woche nicht mit */
+  const leer=(alt.leer&&jetzt-alt.leerT<7*864e5)?alt.leer:[],erst=!leer.length,C=L.filter(c=>leer.indexOf(c.w)<0).slice(0,SZ_N+(erst?3:1));if(C.length<2)return false;
+  const mess=c=>fetchJSON("https://api.brightsky.dev/weather?wmo_station_id="+encodeURIComponent(c.w)+"&date="+iso(von)+"&last_date="+iso(jetzt),8000).then(d=>{
+    const Q={};(d.sources||[]).forEach(s=>{Q[s.id]=s;});c.o={};c.ok=1;
+    (d.weather||[]).forEach(r=>{const s=Q[(r.fallback_source_ids&&r.fallback_source_ids.temperature)||r.source_id];
+      if(s&&s.observation_type!=="forecast"&&s.wmo_station_id===c.w&&typeof r.temperature==="number")c.o[Date.parse(r.timestamp)]=[r.temperature,r.dew_point];});},()=>{c.o={};});
+  const kO=C.map(c=>c.w).join(",");
+  const frisch=alt.omv&&alt.omk===kO&&jetzt-alt.omt<SZ_OM_MS;
+  if(alt.omk!==kO||jetzt-alt.omt>24*36e5)alt.omv=null;   // bis zu einem Tag alt taugt noch als Ersatz
+  let omDa=frisch;const gel=frisch?Promise.resolve():fetchJSON("https://api.open-meteo.com/v1/forecast?latitude="+[LAT].concat(C.map(c=>c.la)).join(",")+"&longitude="+[LON].concat(C.map(c=>c.lo)).join(",")+"&hourly=temperature_2m,dew_point_2m&past_days=4&forecast_days=2&timeformat=unixtime",7000)
+    .then(d=>{alt.omv=(Array.isArray(d)?d:[d]).map(o=>{const h=o.hourly,m={};h.time.forEach((t,i)=>{if(t*1000>=von&&h.temperature_2m[i]!=null)m[t*1000]=[h.temperature_2m[i],h.dew_point_2m[i]];});return m;});alt.omk=kO;alt.omt=jetzt;omDa=true;},e=>{console.warn("Schaetzung: Open-Meteo",e&&e.message);});
+  await Promise.all(C.map(mess));
+  /* Open-Meteo antwortet meist schneller als Bright Sky; haengt es, gilt nach 0,7 s das reine Mittel, das Gelaende kommt nach */
+  await Promise.race([gel,new Promise(z=>setTimeout(z,700))]);
+  if(!omDa)gel.then(()=>{if(omDa&&szRechnen(alt,C,q,von,jetzt,leer,erst)&&SZ.nach)return SZ.nach();}).catch(e=>console.warn("Schaetzung",e&&e.message));
+  return szRechnen(alt,C,q,von,jetzt,leer,erst);}
+function szRechnen(alt,C,q,von,jetzt,leer,erst){
+  const ohne=C.filter(c=>!Object.keys(c.o).length&&c.ok).map(c=>c.w);
+  const om=alt.omv,H=C.filter(c=>Object.keys(c.o).length).map(c=>c.h).filter(h=>typeof h==="number"),flach=H.length&&Math.max.apply(0,H)-Math.min.apply(0,H)<=SZ_FLACH;
+  const qi=C.findIndex(c=>c.w===q.wmo_station_id),E={};let LL=null,st=[];
+  for(let t=von;t<=jetzt;t+=36e5){
+    const wert=(k,mitOm)=>{let sw=0,sx=0,n=0;C.forEach((c,i)=>{if(n>=SZ_N||!c.o[t]||typeof c.o[t][k]!=="number")return;
+        let x=c.o[t][k];if(mitOm){const m=om[i+1]&&om[i+1][t];if(!m||m[k]==null)return;x-=m[k];}
+        const g=1/(c.km*c.km);sw+=g;sx+=g*x;n++;});
+      return n<2?null:sx/sw+(mitOm?om[0][t][k]:0);};
+    const gut=!!(om&&om[0]&&om[0][t]);let T=gut?wert(0,true):null,D=gut?wert(1,true):null;
+    if(T==null&&flach){T=wert(0,false);D=wert(1,false);}
+    const o=qi>=0?C[qi].o[t]:null;if(T==null||(o&&Math.abs(T-o[0])>ANS_MAX_E))continue;
+    E[t]=[Math.round(T*10)/10,D==null?null:Math.round(Math.min(D,T)*10)/10];
+    if(o){LL=[t,T-o[0],D!=null&&typeof o[1]==="number"?D-o[1]:0];st=C.filter(c=>c.o[t]).slice(0,SZ_N).map(c=>[c.n,Math.round(c.km*10)/10,c.o[t][0]]);}
+  }
+  const x={t:jetzt,q:q.wmo_station_id||q.dwd_station_id,E:E,L:LL,st:st,om:!!om,omv:om,omk:alt.omk,omt:alt.omt,leer:leer.concat(ohne),leerT:erst?jetzt:alt.leerT};szSetzen(x);if(LL)szMerken(x);return true;}
+/* eine gemessene Zeile auf den Ort umrechnen; r._tM = die Messung der Station. In den ersten 12 Stunden der Reihe laeuft die Schaetzung
+   sanft ein - davor stehen im Temperaturverlauf die unveraenderten Messungen (30 Tage), sonst stuende dort eine Stufe */
+function szPunkt(r){
+  if(!SZ.an||r._fc||r._metar||r._om||typeof r.temperature!=="number")return false;
+  if(r._tQ&&SZ.q&&r._tQ.dwd_station_id&&SZ.q.dwd_station_id&&r._tQ.dwd_station_id!==SZ.q.dwd_station_id)return false;
+  const t=Date.parse(r.timestamp),T0=r._tM===undefined?r.temperature:r._tM,D0=r._tM===undefined?r.dew_point:r._dM;
+  let dT=null,dD=0;const e=SZ.E[t];
+  if(e){dT=e[0]-T0;dD=(e[1]!=null&&typeof D0==="number")?e[1]-D0:0;}
+  else if(SZ.L&&t-SZ.L[0]>=-36e5&&t-SZ.L[0]<=4*36e5){dT=SZ.L[1];dD=SZ.L[2];}
+  if(dT==null)return false;
+  const f=Math.max(0,Math.min(1,(t-Date.now()+CHART_PAST_H*36e5)/432e5)),T=Math.round((T0+f*dT)*10)/10,neu=T!==r.temperature;
+  r._tM=T0;r._dM=D0;r.temperature=T;if(typeof D0==="number")r.dew_point=Math.min(T,Math.round((D0+f*dD)*10)/10);
+  return neu;}
+function szAnwenden(){
+  if(!SZ.an)return false;let g=false;const s=new Set((chartRows||[]).concat(fullRows||[]));if(_liveVor&&_liveVor.pt)s.add(_liveVor.pt);
+  s.forEach(r=>{if(szPunkt(r))g=true;});return g;}
+function szTxt(){
+  if(!SZ.an||!SZ.st.length)return "";
+  return "Die nächste Temperaturstation ist "+fmt1(SZ.st[0][1])+" km entfernt ("+SZ.st[0][0]+"). Die Zahl oben ist deshalb für diesen Ort geschätzt (~) aus: "+SZ.st.map(x=>x[0]+" "+fmt1(x[2])+"° ("+Math.round(x[1])+" km)").join(", ")+". Nahe Stationen zählen mehr"+(SZ.om?", das Gelände dazwischen berücksichtigt Open-Meteo":"")+". Wind, Sicht und Luftdruck bleiben gemessen.";}
 async function tryCurrent(obsSrc){
   try{
     const j=await vorabOder("live",urlLive(LAT,LON),9000),w=j.weather||{},s=(j.sources&&j.sources[0])||{};
@@ -4441,6 +4532,7 @@ async function tryCurrent(obsSrc){
       wind_speed:(w.wind_speed_10!=null?w.wind_speed_10:w.wind_speed),wind_direction:(w.wind_direction_10!=null?w.wind_direction_10:w.wind_direction),
       pressure_msl:w.pressure_msl,dew_point:w.dew_point,cloud_cover:w.cloud_cover,visibility:w.visibility,wind_gust_speed:w.wind_gust_speed_10!=null?w.wind_gust_speed_10:w.wind_gust_speed,_fc:false,_live:true,
       _ss30:w.sunshine_30,_ss60:w.sunshine_60,_tQ:_tQ};   // v4.30: fuer das Icon der Jetzt-Zelle
+    szPunkt(pt);   // v7.35
     const _lz=lastRows.at(-1);
     if(new Date(w.timestamp)<=new Date(_lz.timestamp)){
       /* v6.22: nicht neuer als die letzte Zeile - ist die aber eine VORHERSAGE und die Live-Messung juenger als die
@@ -4565,6 +4657,9 @@ function render(rows,all,src,demo){
      if(_met&&METAR.st){   /* v6.83 */
        st.dataset.basis="Flughafen "+METAR.st.name+" ("+METAR.st.id+") · "+METAR.st.km.toLocaleString("de-DE",{maximumFractionDigits:1})+" km";
        st.dataset.mh="1";stationSchreiben(st,st.dataset.basis);}
+     else if(cur&&cur._tM!==undefined&&SZ.st.length){   /* v7.35 */
+       st.dataset.basis="Geschätzt aus "+SZ.st.length+" Stationen · "+SZ.st[0][0]+" "+fmt1(cur._tM)+"°";
+       st.dataset.mh="1";stationSchreiben(st,st.dataset.basis);}
      else{delete st.dataset.mh;st.dataset.basis=(demo?"Demo":(_ot==="forecast"?"MOSMIX-Prognose":"Live"))+(src.dwd_station_id?" · DWD "+src.dwd_station_id:_nm)+(dist?" · "+dist:"");
      stationSchreiben(st,st.dataset.basis+hoeheSuffix());}}} // v2.28 / v2.71 Ortszeit / v2.94 Hoehe
 
@@ -4582,7 +4677,7 @@ function render(rows,all,src,demo){
      Minuten 0,0 mm gemessen hatte. Die Zeilen sind seit jeher mit _fc
      markiert, nur wurde das bei condition nicht gelesen. */
   snap={temp:cur.temperature,icon:cur.icon,condition:cur._fc?null:cur.condition,ts:cur.timestamp,rh,wind,
-    p10:cur.p10,p30:cur.p30,p60:(cur.p60!=null?cur.p60:cur.precipitation),_fc:!!cur._fc,_metar:_met,ganz:!!cur._ganz,
+    p10:cur.p10,p30:cur.p30,p60:(cur.p60!=null?cur.p60:cur.precipitation),_fc:!!cur._fc,_metar:_met,_sz:cur._tM!==undefined,ganz:!!cur._ganz,
     dir:cur.wind_direction!=null?cur.wind_direction:latestOf(messAll,"wind_direction"),
     gust:latestOf(messAll,"wind_gust_speed"),press:latestOf(messAll,"pressure_msl"),
     dew:latestOf(messAll,"dew_point"),cloud:latestOf(messAll,"cloud_cover"),vis:latestOf(messAll,"visibility")};
@@ -4628,12 +4723,12 @@ function paintHero(s,demo,today,d){
   el("staleBox").classList.toggle("on",!today);
 
   const badge=el("badge");badge.className="badge"+(demo?" demo":(!today?" stale":(s._fc?" demo":"")));
-  badge.textContent=demo?"Demo-Snapshot":(!today?"Veraltet":(s._live?"Live · aktuell":(s._fc?"Prognose":(s._metar?"Live · Flughafen":"Live · DWD"))));
+  badge.textContent=demo?"Demo-Snapshot":(!today?"Veraltet":(s._live?"Live · aktuell":(s._fc?"Prognose":(s._metar?"Live · Flughafen":(s._sz?"Geschätzt · DWD":"Live · DWD")))));
 
   if(!today){el("staleSub").innerHTML="Letzter Messwert: <b>"+dateWD(s.ts)+"</b>, "+timeHM(s.ts)+" Uhr ("+ageText(s.ts)+")";el("heat").classList.remove("on");return;}
 
   const c=thermal(s.temp);
-  el("temp").innerHTML=(s.ganz?String(Math.round(s.temp)):fmt1(s.temp))+'<span class="deg">°C</span>';el("temp").style.color=rgb(c);
+  el("temp").innerHTML='<span>'+(s._sz?'<i class="ca">~</i>':"")+(s.ganz?String(Math.round(s.temp)):fmt1(s.temp))+'</span>'+'<span class="deg">°C</span>';el("temp").style.color=rgb(c);
   _condIcon=s.icon||"cloudy";_condText=LABELS[s.icon]||"\u2014";
   /* v3.88: Bright Sky liefert neben dem Icon ein Feld "condition" aus der
      Stationsmeldung. Beide koennen auseinanderlaufen: Roellbach meldete am
@@ -4850,7 +4945,7 @@ function renderStrip(rows){
     /* v6.22: Nebel/Dunst aus der gemessenen Sicht wie oben im Kopf - nicht in Vorhersagezeilen, nicht in nassen Stunden */
     if(!_rk._fc&&!_rk._om&&!radarNass(_rk.condition)){const _sz=sichtZustand(_ic,_rk.visibility);if(_sz)_ic=_sz.ic;}
     if(isNow)_ic=tagNachtJetzt(_ic);   // v6.71: Tag/Nacht nach dem Sonnenstand jetzt, wie oben im Kopf
-    cell.innerHTML=`<div class="t">${isNow?"jetzt":hourShort(r.timestamp)+" Uhr"}</div><div class="ic" data-ic="${_ic}">${icon(_ic,28)}</div><div class="pp">${_pp}</div>${_ssBar}<div class="v" style="color:${rgb(thermal(_rk.temperature))}">${_rk._ganz?Math.round(_rk.temperature):fmt1(_rk.temperature)}°</div>${_unten}`;
+    cell.innerHTML=`<div class="t">${isNow?"jetzt":hourShort(r.timestamp)+" Uhr"}</div><div class="ic" data-ic="${_ic}">${icon(_ic,28)}</div><div class="pp">${_pp}</div>${_ssBar}<div class="v" style="color:${rgb(thermal(_rk.temperature))}">${isNow&&_rk._tM!==undefined?"~":""}${_rk._ganz?Math.round(_rk.temperature):fmt1(_rk.temperature)}°</div>${_unten}`;
     if(isNow)nowEl=cell;
     h.appendChild(cell);
   });
@@ -10247,7 +10342,7 @@ function kzRender(){
                    +'<div class="kzregt">Wackeln beim Sortieren</div>'
                    +'<label><span>Ausschlag</span><input type="range" id="kzRegGrad" min="0" max="3.5" step="0.1"><b id="kzRegGradV">–</b></label>'
                    +'<label><span>Dauer</span><input type="range" id="kzRegDauer" min="0.6" max="5" step="0.1"><b id="kzRegDauerV">–</b></label>'
-                   +'</div><div class="kzgr"><div class="kzgrt">Technik</div><div class="kzregt">Vorhersage an die Messung angeschlossen</div><div class="kzhilf" id="ansHilf"></div><div class="kzregt">Wächter der Datenabrufe</div>'
+                   +'</div><div class="kzgr"><div class="kzgrt">Technik</div><div id="szBox"><div class="kzregt">Geschätzte Temperatur</div><div class="kzhilf" id="szHilf"></div></div><div class="kzregt">Vorhersage an die Messung angeschlossen</div><div class="kzhilf" id="ansHilf"></div><div class="kzregt">Wächter der Datenabrufe</div>'
                    +'<div class="kzseg" id="wtSeg"><button type="button" data-w="0">Aus</button><button type="button" data-w="1">An</button></div>'
                    +'<div class="kzhilf" id="wtHilf"></div><div class="waprobe" id="wtProbe" hidden><span>Vorschau:</span><button type="button">Testmeldung oben (20 s)</button></div>'
                    +'</div>';
@@ -10287,7 +10382,7 @@ function kzRender(){
       el("hiSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();hiZugSetzen(+b.dataset.h);});
       el("hiSoSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();hiSonneSetzen(+b.dataset.s);});
     }
-    if(_kzEdit&&_kzRegAuf){kzBewAnwenden(false);kzWeAnzeigen();waAnzeigen();sbAnzeigen();hiAnzeigen();wtLaden();wtAnzeigen();{const ah=el("ansHilf");if(ah)ah.textContent=anschlussTxt();}}}
+    if(_kzEdit&&_kzRegAuf){kzBewAnwenden(false);kzWeAnzeigen();waAnzeigen();sbAnzeigen();hiAnzeigen();wtLaden();wtAnzeigen();{const ah=el("ansHilf");if(ah)ah.textContent=anschlussTxt();const sh=el("szHilf"),sb=el("szBox"),sx=szTxt();if(sh)sh.textContent=sx;if(sb)sb.style.display=sx?"":"none";}}}
   if(pool){pool.classList.toggle("on",_kzEdit);
     /* v7.12: Muell fuer den angezeigten Ort einrichten - nur wenn es hier noch keine Adresse gibt und der Ort in einem
        AWIDO-Gebiet liegt; ist die Kachel noch nicht gewaehlt, traegt ihr eigener Eintrag diesen Namen */
