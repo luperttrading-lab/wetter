@@ -82,7 +82,7 @@ def stationen_aus_app(pfad="index.html"):
     """Liest die BfS-Stationsliste samt Koordinaten aus der App."""
     with io.open(pfad, encoding="utf-8") as fh:
         s = fh.read()
-    m = re.search(r"const BFS_UV_STATIONS\s*=\s*(\[.*?\]);", s, re.S)
+    m = re.search(r"(?:const|let|var)\s+BFS_UV_STATIONS\s*=\s*(\[.*?\]);", s, re.S)
     if not m:
         return []
     out = []

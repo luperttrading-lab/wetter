@@ -170,7 +170,7 @@ def messkurve(im, ax):
 def stationen_aus_app(pfad="index.html"):
     with open(pfad, encoding="utf-8") as fh:
         s = fh.read()
-    m = re.search(r"const BFS_UV_STATIONS=\[(.*?)\n\];", s, re.S)
+    m = re.search(r"(?:const|let|var)\s+BFS_UV_STATIONS\s*=\s*\[(.*?)\n\];", s, re.S)
     if not m:
         return []
     out = []
