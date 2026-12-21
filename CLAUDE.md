@@ -4523,6 +4523,25 @@ in der Zukunft verlangen. BEOBACHTUNG fuer spaeter: Open-Meteo best_match lag in
 0,66, 6 h 0,72 gegen 0,96, 13 h 0,95 gegen 1,12) - die Stundenleiste nutzt MOSMIX. Stand der Korrektur: Einstellungen > Technik.
 Geprueft (Playwright): Erlental, Huettenberg, Norden, Berlin, Buenos Aires (ohne Anschluss), Messung um +2 / -2 Grad verstellt, stilles Nachladen
 ohne Aufflackern der Rohwerte; Himmel/hell/dunkel. Nicht am iPhone geprueft.
+v7.35 GESCHAETZTE TEMPERATUR FUER ORTE OHNE STATION (Nutzer 21.12.: "ja, zeig fuer Norden oben den geschaetzten Wert an"): `SZ` / `sz*` vor
+`tryCurrent`. Steht die Station, von der die Temperatur kommt, mindestens `SZ_KM` 12 km weg (Norden: Norderney 13,6), rechnet die App
+T = OM(Ort) + Summe w * (Messung - OM(Station)), w ~ 1/Abstand^2, ueber die bis zu vier naechsten Stationen mit Thermometer (50 km). Taupunkt
+ebenso. Gilt fuer die GANZE Reihe der letzten 74 h (Stundenleiste, "Heute bisher", "als gestern", Temperaturverlauf), Rohwerte `r._tM`/`r._dM`; in
+den ersten 12 h der Reihe laeuft sie sanft ein (davor stehen die 30 Tage Messung). Oben "~6,4 Grad", Abzeichen "Geschaetzt · DWD", Stationszeile
+"Geschaetzt aus 4 Stationen · Norderney 6,5 Grad", Liste der Stationen unter Einstellungen > Technik. Wind, Sicht, Druck bleiben gemessen. Die
+Vorhersage (v7.34) schliesst dann an den SCHAETZWERT an, gegen die Vorhersage des Orts: 1 h 0,95 -> 0,78, 6 h 0,93 -> 0,87.
+GEPRUEFT (`tools/schaetzung_pruefen.py nord|sued [taupunkt]`, ~30 s): jede Station einmal weggelassen, 22.11.-20.12.2026: Norden 62 Orte naechste
+Messung 0,67, reines Mittel 0,50, App 0,38 (62 von 62 besser), mit OM vom Vortag 0,47 (vorsichtige Grenze: OM kennt evtl. die weggelassene
+Station); Nordseekueste 0,74 -> 0,43; Sueden/Alpen 59 Orte 1,37 -> 0,73. SOMMER (Seewind) NICHT GEPRUEFT.
+VERWORFENE FORMEL: Messung + Unterschied der MOSMIX-Vorhersagen Ort minus Station (so angekuendigt, "etwa 5,2 Grad"). MOSMIX-Punkte mit Messung
+werden laufend nachgezogen, Punkte ohne (E103 Norden-Leybuchtpolder) nicht: am 21.12. 22 UTC massen Norderney, Emden, Wittmund, Borkum 6,4-6,6,
+E103 sagte 4,9. Ueber 10 Tage ist E103 NICHT zu kalt (Mittel gleich Norderney), nur in den ersten ~24 h.
+Abrufe: sources, je Station /weather 74 h, eine Open-Meteo-Abfrage (6 Punkte, 3 h gueltig); `ortSzCache` je Ort (hoechstens 4), 15 min frisch, beim
+Start sofort die letzte Schaetzung. Haengt Open-Meteo laenger als 0,7 s, gilt das reine Mittel (nur wenn alle Stationen innerhalb 60 m Hoehe), das
+Gelaende kommt nach (`SZ.nach`). `leer` = Stationen ohne Thermometer. OFFEN (alt): in den Bergen mischt Bright Sky Stationen - bei 47,55/10,0 kommt
+die Stundenreihe von 1280 m, der Live-Wert von 508 m (-1,2 neben 3,1 Grad); SZ greift dort nicht (naechste Station 5,6 km).
+Geprueft (Playwright): Norden Himmel/hell/dunkel 393/320 pt, ohne Open-Meteo, verzoegert, Neuladen, stilles Nachladen, 5-min-Pfad; Erlental,
+Huettenberg (10,8 km) und Kiel unveraendert gemessen. Nicht am iPhone geprueft.
 v5.26 (Nutzer: "auf Regen jetzt tippen soll das Diagramm oben aufgehen, nicht nach
 unten verweisen"): `regen.gross()` -> `kzNowGross(_kz.nowcast)`: die 25 Radarschritte
 gross, FESTE Skala 1/2/5/10... mm/h (nicht relativ zur Spitze wie in Kachel und
