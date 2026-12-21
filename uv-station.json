@@ -1,15 +1,15 @@
 {
- "stand": "2026-11-08",
+ "stand": "2026-12-20",
  "waechter": {
   "stationen": 34,
   "breite": {
-   "steigung": 0.0099,
+   "steigung": 0.01,
    "fehler": 0.0097,
-   "t": 1.02
+   "t": 1.03
   },
   "hoehe": {
-   "steigung": 0.0323,
-   "fehler": 0.0394,
+   "steigung": 0.0322,
+   "fehler": 0.0393,
    "t": 0.82
   },
   "mittel": 0.962,
@@ -21,16 +21,16 @@
  "regel": "Median(Messung/Modell) an Tagen mit >=90 % Sonne; Tage mit 70-90 % zaehlen mit, wenn es je Station mindestens 3 sind und ihre Streuung hoechstens 0.06 betraegt. Zur 1 gedaempft mit n/(n+0.43) - ein Tag zaehlt zu 70 %, geklemmt auf 0.80-1.25, unter 5 % Abweichung kein Faktor, unter 3 Tagen vorlaeufig",
  "stationen": {
   "Belm-Osnabrueck": {
-   "faktor": 0.933,
-   "roh": 0.931,
-   "tage": 17,
+   "faktor": 0.939,
+   "roh": 0.938,
+   "tage": 18,
    "vorlaeufig": false,
-   "streuung": 0.047,
+   "streuung": 0.053,
    "klare_tage": 10,
-   "teiltage": 7,
+   "teiltage": 8,
    "teiltage_verworfen": 0,
    "von": "2026-09-12",
-   "bis": "2026-11-06"
+   "bis": "2026-12-20"
   },
   "Berlin": {
    "faktor": 1.078,
