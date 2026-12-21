@@ -626,6 +626,7 @@ html.dunkel .kzfoot .kzpause.an{background:#e8edf3;color:#111;border-color:#e8ed
 .waprobe{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}
 .waprobe button{padding:7px 11px;font:600 12px system-ui;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer}
 .waprobe button.on{background:#d79636;border-color:#d79636;color:#fff}
+.waprobe[hidden]{display:none}
 .kzreg.wsch .kzTaktZ{display:none}
 .kzreg.wakl .waKaZ{display:none!important}
 /* v6.31: Fusszeile der Kacheln nur noch im Bearbeiten und solange der Wechsel angehalten ist */
@@ -2763,7 +2764,7 @@ function hiAnzeigen(){
           <span class="ico-refresh"></span>
         </div>
       </div>
-      <span class="ver">v7.32</span>
+      <span class="ver">v7.33</span>
     </div>
   </header>
 
@@ -7517,7 +7518,58 @@ function warnWegSetzen(k){_warnWeg[k]=1;}
 document.addEventListener("visibilitychange",()=>{if(document.hidden){_warnVersteckt=Date.now();return;}
   if(_warnVersteckt&&Date.now()-_warnVersteckt>=3e5&&Object.keys(_warnWeg).length){_warnWeg={};try{if(_warnLetzt)renderAlerts(_warnLetzt);}catch(e){}}});
 /* v7.24: nach jedem Zeichnen der Warnungen die Autoscheibe oben dazu (schOben) - renderAlerts endet an mehreren Stellen */
-function renderAlerts(j){renderAlerts0(j);try{schOben(true);}catch(e){console.warn("scheibe oben",e);}}
+/* v7.33 WAECHTER (Nutzer 21.12.2026: "fang mit dem Waechter fuer die Datenabrufe an"): waechter.py prueft auf GitHub viermal am
+   Tag, ob alle Abrufe liefern, und schreibt waechter.json. Anlass: der UV-Klarcheck brach 41 Tage lang ab, der Muellkalender
+   Norden vier Wochen - GitHubs Fehlermails gingen an das Konto des Nutzers und halfen nicht. Darum steht die Meldung hier als
+   Karte oben - nur auf Geraeten, auf denen der Waechter eingeschaltet ist (Einstellungen > Technik, Voreinstellung aus): andere
+   Nutzer koennen damit nichts anfangen. Das x gilt bis zum naechsten Tag oder bis etwas Neues ausfaellt. */
+var WT={j:null,t:0,fehler:0,probe:0},WT_STUMM_H=60;
+function wtAn(){try{return localStorage.getItem("waechter")==="1";}catch(e){return false;}}
+function wtSeit(iso){
+  var h=(Date.now()-new Date(iso).getTime())/36e5;if(!(h>=0))return "";
+  return h<48?"seit "+Math.max(1,Math.round(h))+(Math.round(h)<=1?"\u00a0Stunde":"\u00a0Stunden"):"seit "+Math.round(h/24)+"\u00a0Tagen";}
+function wtListe(){   // [{id,name,text}] der Ausfaelle; auch der Waechter selbst, wenn sein Lebenszeichen fehlt
+  if(!WT.j)return [];
+  var a=(WT.j.p||[]).filter(function(x){return !x.ok;}).map(function(x){
+    var t=String(x.text||"liefert nichts");
+    return {id:x.id,name:x.name,text:/\.$/.test(t)?t:t+(x.seit?" "+wtSeit(x.seit):"")};});
+  if((Date.now()-new Date(WT.j.stand).getTime())/36e5>WT_STUMM_H)a.unshift({id:"waechter",name:"Wächter",text:"keine Prüfung mehr "+wtSeit(WT.j.stand)});
+  return a;}
+function wtEsc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function wtKarte(){
+  var box=el("alerts");if(!box)return;
+  box.querySelectorAll(".alert.waech").forEach(function(n){n.remove();});
+  var L=WT.probe>Date.now()?[{id:"probe",name:"TEST · Müllkalender Norden",text:"kein erfolgreicher Lauf seit 9 Tagen"}]:wtAn()?wtListe():[];
+  if(!L.length)return;
+  var key=ymd(new Date())+"|"+L.map(function(x){return x.id;}).join(","),weg="";
+  try{weg=localStorage.getItem("waechterWeg")||"";}catch(e){}
+  if(weg===key)return;
+  var c=document.createElement("div");c.className="alert minor waech";
+  c.innerHTML='<div class="ai">'+warnIc("currentColor")+'</div><div style="flex:1;min-width:0"><div class="at">'+(L.length>1?L.length+" DATENABRUFE AUSGEFALLEN":"DATENABRUF AUSGEFALLEN")+'</div>'
+    +L.map(function(x){return '<div class="ad"><b>'+wtEsc(x.name)+'</b>: '+wtEsc(x.text)+'</div>';}).join("")+'</div><button class="alx" aria-label="Meldung bis morgen ausblenden">×</button>';
+  c.querySelector(".alx").onclick=function(e){e.stopPropagation();
+    if(WT.probe>Date.now())WT.probe=0;else try{localStorage.setItem("waechterWeg",key);}catch(x){}
+    c.style.transition="opacity .25s";c.style.opacity="0";setTimeout(wtKarte,260);};
+  box.appendChild(c);}
+function wtLaden(zwang){
+  if(!wtAn()){wtAnzeigen();return;}
+  if(!zwang&&Date.now()-WT.t<30*6e4)return;
+  WT.t=Date.now();
+  fetch("waechter.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    .then(function(j){WT.j=j;WT.fehler=0;}).catch(function(e){WT.fehler=1;console.warn("waechter",e&&e.message);})
+    .then(function(){wtKarte();wtAnzeigen();});}
+function wtAnzeigen(){   // Schalter und Stand in den Einstellungen
+  var s=document.getElementById("wtSeg"),h=document.getElementById("wtHilf"),an=wtAn();if(!s||!h)return;
+  s.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",(b.dataset.w==="1")===an);});
+  var pr=document.getElementById("wtProbe");if(pr)pr.hidden=!an;
+  if(!an){h.textContent="Prüft mehrmals am Tag, ob alle Datenabrufe der App laufen (Regensummen, UV, Pollen, Müllkalender …). Eingeschaltet erscheint oben eine Karte, sobald einer ausfällt.";return;}
+  if(!WT.j){h.textContent=WT.fehler?"Der Stand ist gerade nicht erreichbar.":"Stand wird geladen …";return;}
+  var L=wtListe(),d=new Date(WT.j.stand),wann=(ymd(d)===ymd(new Date())?"heute":dateShort(d))+" "+dtfS("de-DE",{timeZone:TZ,hour:"2-digit",minute:"2-digit"},d.getTime())+" Uhr";
+  h.innerHTML=L.length?L.map(function(x){return "<b>"+wtEsc(x.name)+"</b>: "+wtEsc(x.text);}).join("<br>")+"<br>Letzte Meldung des Wächters: "+wann+"."
+    :"Alle "+(WT.j.p||[]).length+" Datenabrufe laufen. Letzte Meldung des Wächters: "+wann+".";}
+setTimeout(function(){try{wtLaden();}catch(e){}},5000);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")try{wtLaden();}catch(e){}});
+function renderAlerts(j){renderAlerts0(j);try{schOben(true);}catch(e){console.warn("scheibe oben",e);}try{wtKarte();}catch(e){}}
 function renderAlerts0(j){_warnLetzt=j;const box=el("alerts");box.innerHTML="";let al=(j&&j.alerts)||[];
   document.documentElement.classList.toggle("warnfrost",al.some(a=>/frost|gl(ä|ae)tte|glatteis/i.test((a.event_de||"")+" "+(a.headline_de||"")+" "+(a.event_en||""))));if(!al.length)return;
   const rank={minor:1,moderate:2,severe:3,extreme:4};
@@ -10131,6 +10183,9 @@ function kzRender(){
                    +'<div class="kzregt">Wackeln beim Sortieren</div>'
                    +'<label><span>Ausschlag</span><input type="range" id="kzRegGrad" min="0" max="3.5" step="0.1"><b id="kzRegGradV">–</b></label>'
                    +'<label><span>Dauer</span><input type="range" id="kzRegDauer" min="0.6" max="5" step="0.1"><b id="kzRegDauerV">–</b></label>'
+                   +'</div><div class="kzgr"><div class="kzgrt">Technik</div><div class="kzregt">Wächter der Datenabrufe</div>'
+                   +'<div class="kzseg" id="wtSeg"><button type="button" data-w="0">Aus</button><button type="button" data-w="1">An</button></div>'
+                   +'<div class="kzhilf" id="wtHilf"></div><div class="waprobe" id="wtProbe" hidden><span>Vorschau:</span><button type="button">Testmeldung oben (20 s)</button></div>'
                    +'</div>';
       const g=el("kzRegGrad"),d=el("kzRegDauer");
       const zieh=()=>kzBewSetzen(g.value,d.value);
@@ -10160,10 +10215,15 @@ function kzRender(){
           return;}
         waProbe(b.dataset.p);});
       el("sbSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();sbSetzen(+b.dataset.s);});
+      el("wtSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();
+        try{localStorage.setItem("waechter",b.dataset.w);if(b.dataset.w==="1")localStorage.removeItem("waechterWeg");}catch(_){}
+        wtKarte();wtAnzeigen();wtLaden(true);});
+      el("wtProbe").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();
+        WT.probe=Date.now()+20e3;wtKarte();setTimeout(wtKarte,20100);try{window.scrollTo({top:0,behavior:"smooth"});}catch(_){window.scrollTo(0,0);}});
       el("hiSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();hiZugSetzen(+b.dataset.h);});
       el("hiSoSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();hiSonneSetzen(+b.dataset.s);});
     }
-    if(_kzEdit&&_kzRegAuf){kzBewAnwenden(false);kzWeAnzeigen();waAnzeigen();sbAnzeigen();hiAnzeigen();}}
+    if(_kzEdit&&_kzRegAuf){kzBewAnwenden(false);kzWeAnzeigen();waAnzeigen();sbAnzeigen();hiAnzeigen();wtLaden();wtAnzeigen();}}
   if(pool){pool.classList.toggle("on",_kzEdit);
     /* v7.12: Muell fuer den angezeigten Ort einrichten - nur wenn es hier noch keine Adresse gibt und der Ort in einem
        AWIDO-Gebiet liegt; ist die Kachel noch nicht gewaehlt, traegt ihr eigener Eintrag diesen Namen */

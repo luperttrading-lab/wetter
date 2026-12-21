@@ -1,0 +1,43 @@
+name: Waechter
+
+# Prueft viermal am Tag, ob alle Datenabrufe noch liefern (waechter.py), und legt das Ergebnis als waechter.json neben die
+# App. Die zeigt es, wenn der Waechter dort eingeschaltet ist (Einstellungen > Technik). GitHub startet geplante Laeufe oft
+# Stunden zu spaet - bei vier Terminen am Tag reicht das. Bleibt der Waechter selbst aus, merkt die App es am Alter der Datei.
+
+on:
+  schedule:
+    - cron: "23 5,11,17,21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: waechter
+  cancel-in-progress: false
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: alle Abrufe pruefen
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 waechter.py
+      - name: committen
+        run: |
+          git add waechter.json
+          if git diff --staged --quiet; then echo "unveraendert"; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Waechter: Stand der Datenabrufe"
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            echo "Push abgelehnt, Versuch $i - hole main neu"
+            sleep $((i*3))
+            git pull --rebase -q origin main
+          done
+          exit 1
