@@ -1621,6 +1621,13 @@ html:root.himmel.himini #hiMini{opacity:1}
 html:root.dunkel .evt-w{color:#ff9d94}
 html:root.dunkel .evt-cd,html:root.dunkel .iss-cd{color:#c9bcff}
 html:root.dunkel .bil-tag,html:root.dunkel .bil-box .bv,html:root.dunkel .umk-dry-last{color:#93c5ff}
+/* v7.32: "Regen im Umkreis" - Titel, Massstab und Windrose waren in den dunklen Ansichten dunkel auf dunkel */
+html:root.dunkel .umk-cap.m{color:#b5d7ff}
+html:root.dunkel .umk-cap.v{color:#8ee6cb}
+html:root.dunkel .umk-scale .bar,html:root.dunkel .umk-scale .bar::before,html:root.dunkel .umk-scale .bar::after{background:var(--muted)}
+html:root.dunkel .umk-scale .lb{color:var(--muted)}
+html:root.dunkel .umk-scale .wr text{fill:var(--muted)}
+html:root.dunkel .umk-info .b{color:#ff9d94}
 html:root.dunkel .bil-note,html:root.dunkel .vitd-info small,html:root.dunkel .bil-box .bk,html:root.dunkel .bil-box .bu{color:var(--muted)}
 html:root.dunkel .vitd-info{color:#8fe0a8}
 html:root.dunkel .iss-when b,html:root.dunkel .umk-dry-t{color:var(--ink)}
@@ -2452,12 +2459,19 @@ function hiInit(){
 }
 /* Baut den Himmel neu, wenn sich etwas Sichtbares geaendert hat (Farben, Bedeckung, Groesse). Die neue Szene liegt
    ueber der alten und blendet in 1,3 s ein; danach faellt die alte weg. */
+/* v7.32: alte Szene entfernen UND ihre Sternanimationen beenden. Bis v7.31 (seit v6.72) liefen die endlosen Web-Animationen
+   der entfernten Sterne weiter - die Seite zeichnete dadurch 60-mal je Sekunde neu, auch unter geschlossener Wolkendecke
+   (schon die Startszene hat Sterne), und jeder Neubau des Himmels in der Daemmerung kam mit bis zu 80 weiteren dazu. */
+function hiSzeneWeg(s){
+  try{s.querySelectorAll(".hiFk").forEach(function(n){if(n._fa){n._fa.cancel();n._fa=null;}});}catch(e){}
+  if(s.parentNode)s.parentNode.removeChild(s);
+}
 function hiPruefen(bl){
   var el0=document.getElementById("hi");if(!el0)return;
   if(!HI.init)hiInit();
   hiMini();
   if(!hiAn()){
-    HI.szenen.forEach(function(s){if(s.parentNode)s.parentNode.removeChild(s);});HI.szenen=[];HI.key="";HI.C=null;
+    HI.szenen.forEach(hiSzeneWeg);HI.szenen=[];HI.key="";HI.C=null;
     document.documentElement.classList.remove("hison");return;}
   /* v6.52 (Nutzer 12.11.: "beim Ortswechsel wurde erst der dunkle Bereich geladen und spaeter nachgefaerbt - kein fleckiges
      Auftreten von Kopfzeile, Fusszeile, Mittelteil"): solange der Inhalt beim Start verborgen ist, bleibt der Himmel, wie
@@ -2540,7 +2554,7 @@ function hiPruefen(bl){
     zeigen();};
   if(erst)beides();
   else if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(beides);});else beides();
-  setTimeout(function(){beides();alt.forEach(function(s){if(s.parentNode)s.parentNode.removeChild(s);});
+  setTimeout(function(){beides();alt.forEach(hiSzeneWeg);
     root.style.setProperty("--hi-o",o);root.style.setProperty("--hi-u",u);},bl+250);
 }
 /* v6.13: ist die grosse Temperatur unter dem stehenden Kopf verschwunden, steht sie klein unter dem Ort (bei Apple
@@ -2749,7 +2763,7 @@ function hiAnzeigen(){
           <span class="ico-refresh"></span>
         </div>
       </div>
-      <span class="ver">v7.31</span>
+      <span class="ver">v7.32</span>
     </div>
   </header>
 
@@ -4529,7 +4543,7 @@ function render(rows,all,src,demo){
   const press3=valueAt(_met?METAR.pts:all,now-3*3600e3,"pressure_msl",1.5);
   const temp24=valueAt(_met?METAR.pts:all.filter(r=>!r._fc),now-24*3600e3,"temperature",2);
   const feel=feelsLike(snap.temp,snap.rh,snap.wind);
-  const der={hi,lo,hiMeas,loMeas,precip,sunH:sunMin/60,solar,press3,temp24,feel,ganz:_met&&measRows.every(r=>r._ganz)};
+  const der={hi,lo,hiMeas,loMeas,precip,sunH:sunMin/60,sunDa:todayRows.some(r=>typeof r.sunshine==="number"),solar,press3,temp24,feel,ganz:_met&&measRows.every(r=>r._ganz)};
 
   setHaze(snap.temp);
   paintHero(snap,demo,today,der);
@@ -4743,7 +4757,7 @@ function renderStrip(rows){
     // dasselbe zeigen.
     const _unten=`<div class="xtra">`
       +(_ss!=null?'<span class="sx">'+SVG_SONNE+Math.round(_ss)+(_moegl<58?'<small>/'+_moegl+'</small>':'')+'</span>':'<span class="sx leer"></span>')
-      +(_bo!=null?'<span class="bx">'+SVG_BOE+_bo+'</span>':'<span class="bx leer"></span>')
+      +(_bo!=null?'<span class="bx">'+svgBoe(r.wind_direction)+_bo+'</span>':'<span class="bx leer"></span>')
       +`</div>`;
     /* v4.29: Das Icon folgt cloud_cover, einem MOMENTANWERT zum Stempel. Die
        Sonnenminuten daneben sind eine STUNDENSUMME. Am 23.09.2026 meldete
@@ -4882,6 +4896,9 @@ function chartMalen(){
   if(g.nH){for(let i=Math.max(0,chartIdx(rows,TT(vA-viewW*.5))-1),e=Math.min(g.nH,chartIdx(rows,TT(vB+viewW*.5))+1);i<e;i++){const v=rows[i].temperature;if(v<mn)mn=v;if(v>mxT)mxT=v;}}
   const SK=chartSkala(mn,mxT),lo=SK.lo,hi=SK.hi;g.lo=lo;g.hi=hi;
   const Y=v=>y1-(y1-y0)*((v-lo)/(hi-lo));
+  /* v7.32: unter den Schildern des Cursors (Wert oben, Uhrzeit unten) keine Beschriftung - in der Grundansicht steht der Cursor auf
+     jetzt, und "jetzt", "Mo" und "Di" schauten angeschnitten darunter hervor. Breite des Schilds aus der Textlaenge geschaetzt. */
+  const cuX=sx+viewW*chartCurF,cuW=(((el("ccTime")||{}).textContent||"Mo 00:00").length*5.9+12)/2,unterCu=(a,b)=>a<cuX+cuW&&b>cuX-cuW;
   const gA=Math.max(4,vA-2),gB=Math.min(W-4,vB+2);
   ctx.save();ctx.translate(-Math.round(sx*dpr)/dpr,0);
   // Prognose-Bereich (rechts vom letzten Messwert) leicht getönt
@@ -4923,6 +4940,7 @@ function chartMalen(){
       const tx=fern?(xb-xa>=62?tg.wd+" "+tg.dm:(xb-xa>=38?tg.dm:tg.wd)):tg.wd,w=ctx.measureText(tx).width;
       const va=Math.max(xa,vA),vb=Math.min(xb,vB);if(vb-va<w+12)continue;
       const x=Math.max(va+w/2+6,Math.min(vb-w/2-6,(xa+xb)/2));
+      if(unterCu(x-w/2,x+w/2))continue;
       if(rows[iz]._cd===hk){ctx.save();ctx.font="700 10px -apple-system,system-ui,sans-serif";ctx.fillStyle=CO.text;ctx.fillText(tx,x,y1+5);ctx.restore();}
       else ctx.fillText(tx,x,y1+5);belegt.push([x-w/2-6,x+w/2+6]);
     }
@@ -4932,7 +4950,7 @@ function chartMalen(){
     ctx.textAlign="left";
     const M=G.filter(q=>chartTag(rows[q.i]._cd).w===1);
     M.forEach((q,k)=>{const tx="Mo "+chartTag(rows[q.i]._cd).dm,w=ctx.measureText(tx).width,x=Math.max(q.x+3,vA+3),bis=Math.min(k+1<M.length?M[k+1].x-6:Infinity,vB-2);
-      if(x+w<=bis)ctx.fillText(tx,x,y1+5);});
+      if(x+w<=bis&&!unterCu(x,x+w))ctx.fillText(tx,x,y1+5);});
   }
   // weit hineingezoomt: Uhrzeiten (alle 6, ab 18 px je Stunde alle 3 Stunden)
   if(g.pxPerH>=9){ctx.textAlign="center";const st=g.pxPerH>=18?3:6;
@@ -4940,7 +4958,7 @@ function chartMalen(){
       if(r._ch===undefined)r._ch=+new Date(r._ct).toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",hourCycle:"h23"}).slice(0,2);
       if(!r._ch||r._ch%st)continue;
       const x=X(r._ct),tx=r._ch+" Uhr",w=ctx.measureText(tx).width;
-      if(x-w/2<vA+2||x+w/2>vB-2||belegt.some(q=>x+w/2>q[0]&&x-w/2<q[1]))continue;
+      if(x-w/2<vA+2||x+w/2>vB-2||unterCu(x-w/2,x+w/2)||belegt.some(q=>x+w/2>q[0]&&x-w/2<q[1]))continue;
       ctx.save();ctx.globalAlpha=.75;ctx.fillText(tx,x,y1+5);ctx.restore();}}
   // Fläche
   ctx.beginPath();ctx.moveTo(X(rows[a]._ct),Y(rows[a].temperature));for(let i=a+1;i<=b;i++)ctx.lineTo(X(rows[i]._ct),Y(rows[i].temperature));ctx.lineTo(X(rows[b]._ct),y1);ctx.lineTo(X(rows[a]._ct),y1);ctx.closePath();
@@ -4953,9 +4971,9 @@ function chartMalen(){
   ctx.setLineDash([]);
   // jetzt-Linie + aktueller Punkt
   if(g.obsMs>=g.tMin&&g.obsMs<=g.tMax){const nx=X(g.obsMs);
-    if(nx>vA-40&&nx<vB+40){ctx.strokeStyle="rgba(23,32,46,.35)";ctx.setLineDash([3,3]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(nx,y0);ctx.lineTo(nx,y1);ctx.stroke();ctx.setLineDash([]);
+    if(nx>vA-40&&nx<vB+40){ctx.strokeStyle=_dunkel?"rgba(255,255,255,.4)":"rgba(23,32,46,.35)";ctx.setLineDash([3,3]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(nx,y0);ctx.lineTo(nx,y1);ctx.stroke();ctx.setLineDash([]);
       ctx.fillStyle=CO.muted;ctx.font="700 9px -apple-system,system-ui,sans-serif";ctx.textBaseline="top";ctx.textAlign="center";
-      if(nx>=vA&&nx<=vB)ctx.fillText("jetzt",Math.max(vA+13,Math.min(vB-13,nx)),1);
+      if(nx>=vA&&nx<=vB&&Math.abs(nx-cuX)>38)ctx.fillText("jetzt",Math.max(vA+13,Math.min(vB-13,nx)),1);
       const oi=Math.min(n-1,chartIdx(rows,g.obsMs)),obs=rows[oi];
       if(obs){const ly=Y(obs.temperature),cc=thermal(obs.temperature);ctx.beginPath();ctx.arc(nx,ly,6,0,7);ctx.fillStyle=rgba(cc,.2);ctx.fill();ctx.beginPath();ctx.arc(nx,ly,3.5,0,7);ctx.fillStyle=rgb(cc);ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=CO.karte;ctx.stroke();}}}
   // links vom ersten Wert: was mit aelteren Werten ist
@@ -5132,6 +5150,11 @@ async function chartHistLaden(){
 /* v3.00: gezeichnete Symbole statt Textzeichen — die Unicode-Sonne wird von
    iOS sehr klein und je nach Schrift unterschiedlich dargestellt. */
 const SVG_SONNE='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 1.6v2.6M12 19.8v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M1.6 12h2.6M19.8 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/></svg>';
+/* v7.32: der Pfeil neben der Boee zeigt, WOHIN der Wind weht (Pfeilspitze = Zugrichtung, wie in Wetterkarten ueblich). Bis v7.31
+   stand er immer auf Nordost und las sich wie eine Richtung - auch bei Ostwind. Der gezeichnete Pfeil weist nach NO (45 Grad),
+   Wind AUS d weht nach d + 180. Ohne Richtung ein Zeichen, das keine nennt (zwei Windstriche). */
+const SVG_BOE0='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 9h13a3 3 0 1 0-3-3M3 15h16"/></svg>';
+function svgBoe(d){return (typeof d==="number"&&isFinite(d))?SVG_BOE.replace("<svg ",'<svg style="transform:rotate('+Math.round(d+135)%360+'deg)" '):SVG_BOE0;}
 const SVG_BOE='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M18 6h-7M18 6v7"/></svg>';
 function tile(k,val,unit,sub){return `<div class="tile"><div class="k">${k}</div><div class="val">${val}${unit?` <small>${unit}</small>`:""}</div>${sub?`<div class="sub">${sub}</div>`:""}</div>`;}
 /* v3.52: Luftqualitaet steht jetzt in einer Kachel statt in vieren. Neben der
@@ -5266,7 +5289,7 @@ function renderTiles(s,d){
   const pr=pTrend!=null?Math.round(pTrend):null;
   const pNum=pr==null?"":(pr>0?"+"+pr:pr<0?String(pr):"±0");
   const pSub=pTrend!=null?`${pArrow} ${pNum} hPa / 3 h`:"—";
-  const dewSub=s.dew==null?"":(s.dew<10?"angenehm trocken":s.dew<16?"behaglich":s.dew<19?"leicht schwül":"schwül");
+  const dewSub=s.dew==null?"":(s.dew<10?(s.rh>=97?"Luft gesättigt":"nicht schwül"):s.dew<16?"behaglich":s.dew<19?"leicht schwül":"schwül");
   const cloudSub=s.cloud==null?"":(s.cloud<15?"klar":s.cloud<50?"aufgelockert":s.cloud<85?"stark bewölkt":"bedeckt");
   /* v6.22: 1 bis 4 km hiess hier "Nebel" - Nebel ist erst unter 1 km; und 268 m standen als "0 km" da */
   const visSub=s.vis==null?"":(s.vis>=30000?"sehr klar":s.vis>=10000?"klar":s.vis>=SICHT_DUNST?"diesig":s.vis>=SICHT_NEBEL?"Dunst":"Nebel");
@@ -5311,7 +5334,7 @@ function renderTiles(s,d){
   el("gridSonne").innerHTML=
     `<div class="tile wide"><div class="k" style="color:${txtF("#d79636")}">☀ Sonne</div><div style="display:flex;justify-content:center;margin-top:2px">${sunArc(d)}</div>`+
       (()=>{const cd=sunCountdown();return cd?`<div style="text-align:center;font-size:13px;font-weight:750;margin-top:2px;color:${cd.up?txtF("#d79636"):(_dunkel?"#b9cbe6":"#5f79a0")}">noch ${durHM(cd.ms)} bis Sonnen${cd.up?"untergang":"aufgang"}</div>`:"";})()+
-      `<div class="sunrow"><div class="se">Aufgang<b>${utToLocal(new Date(),sunUT(new Date(),true))}</b></div><div class="se" style="text-align:center">Sonnenstunden<b>${d.sunH>0?d.sunH.toLocaleString("de-DE",{maximumFractionDigits:1})+" h":"–"}</b></div><div class="se" style="text-align:right">Untergang<b>${utToLocal(new Date(),sunUT(new Date(),false))}</b></div></div></div>`;
+      `<div class="sunrow"><div class="se">Aufgang<b>${utToLocal(new Date(),sunUT(new Date(),true))}</b></div><div class="se" style="text-align:center">Sonnenstunden<b>${d.sunH>0?d.sunH.toLocaleString("de-DE",{maximumFractionDigits:1})+" h":d.sunDa?"0 h":"–"}</b></div><div class="se" style="text-align:right">Untergang<b>${utToLocal(new Date(),sunUT(new Date(),false))}</b></div></div></div>`;
   el("uvSec").classList.remove("hidden");
   fillPollen();
 }
@@ -9433,7 +9456,7 @@ function mlZeichne(root){root.innerHTML=mlHtml(root);mlBinden(root);}
 function mlGlanz(b){if(!b)return;const g=document.createElement("i");g.className="ml-glanz";b.appendChild(g);let an=null;
   const pr=()=>{const ok=!b.disabled;b.classList.toggle("ml-bereit",ok);
     if(ok&&!an&&g.animate)an=g.animate([{transform:"translateX(-130%)"},{transform:"translateX(-130%)",offset:.2,easing:"ease-in-out"},
-      {transform:"translateX(330%)",offset:.7},{transform:"translateX(330%)"}],{duration:2600,iterations:Infinity});
+      {transform:"translateX(330%)",offset:.7},{transform:"translateX(330%)"}],{duration:2600,iterations:60});
     else if(!ok&&an){an.cancel();an=null;}};
   new MutationObserver(pr).observe(b,{attributes:true,attributeFilter:["disabled"]});pr();}
 function mlOpt(sel,L,leer,wahl){sel.innerHTML=(leer?`<option value="">${leer}</option>`:"")+L.map(x=>`<option value="${mlEsc(x.key)}"${x.h!=null?` data-h="${mlEsc(x.h)}"`:""}${x.key===wahl?" selected":""}>${mlEsc(x.value)}</option>`).join("");}
@@ -10833,6 +10856,10 @@ function umkTrockenHTML(j,heuteIso){
     return `<div class="umk-dry">${drop}<div class="umk-dry-t">Radardaten fehlen</div><div class="umk-dry-s">Letzter Stand vor ${altStr(_radAlt)} \u00b7 seitdem keine Messung.</div>${lr}</div>`;
   return `<div class="umk-dry">${drop}<div class="umk-dry-t">Heute noch trocken</div><div class="umk-dry-s">Die Karte erscheint, sobald es regnet.</div>${lr}</div>`;
 }
+function radolanGitter(lat,lon){   // [Zeile von Sueden, Spalte] als Kommazahl
+  const R=6370.04,g=Math.PI/180,m=(1+Math.sin(60*g))/(1+Math.sin(lat*g)),c=R*m*Math.cos(lat*g);
+  return [-c*Math.cos((lon-10)*g)+4658.645-.5,c*Math.sin((lon-10)*g)+523.4622-.5];
+}
 function renderUmkreis(j){
   const sec=el("umkreisSec");if(!sec)return;
   sec.classList.remove("hidden");                       // Sektion immer sichtbar
@@ -10843,7 +10870,11 @@ function renderUmkreis(j){
   const g=u.map(row=>row.map(c=>c.mm));
   const vals=g.flat(),mn=Math.min(...vals),mx=Math.max(...vals),span=mx-mn;
   const fmt=v=>v.toLocaleString("de-DE",{maximumFractionDigits:1});
-  const SX=0.61,SY=1.14; // Standort im 3x3-Gitter (fix, Erlental)
+  /* v7.32: Standort im 3x3-Gitter aus den Koordinaten des Orts (RADOLAN-Gitter wie radolan_regen.py gitter()). Vorher fest die
+     Lage von Erlental (0,61 / 1,14) - in Huettenberg (1,40 / 0,72) und Norden (1,47 / 1,02) sass der Punkt rund 0,9 km daneben. */
+  let SX=0.61,SY=1.14;
+  try{const p0=u[0][0].pixel;if(p0&&typeof j.lat==="number"&&typeof j.lon==="number"){const q=radolanGitter(j.lat,j.lon),x=q[1]-p0[1],y=p0[0]-q[0];
+    if(x>=-.5&&x<=2.5&&y>=-.5&&y<=2.5){SX=x;SY=y;}}}catch(e){}
 
   el("umkreisCard").innerHTML=
     `<div class="umk-row">`+
@@ -10861,7 +10892,7 @@ function renderUmkreis(j){
   requestAnimationFrame(()=>{
     const ank=+j.summe_mm, fkt=span>0?Math.min(Math.max(UMK_ZIEL/span,1),UMK_KMAX):1;  // Standort-Anker + adaptiver Faktor
     umkFill(el("umkCvA"),g,mm=>umkColor(ank+(mm-ank)*fkt),SX,SY);            // Menge (Blau 0-50): Kontrast um eigenen Wert verstaerkt
-    umkFill(el("umkCvB"),g,mm=>umkTeal(0.22+0.78*(span>0?(mm-mn)/span:0.5)),SX,SY);      // v2.33: relativ (Muster sichtbar), aber Rampe startet bei Hellgruen statt Weiss - Minimum heisst "weniger", nicht "trocken"
+    umkFill(el("umkCvB"),g,mm=>umkTeal(0.22+0.78*(mm-mn)/Math.max(span,1)),SX,SY);   /* v7.32: volle Tiefe erst ab 1 mm Spanne - 0,1 mm Unterschied sah aus wie ein Starkregenband */      // v2.33: relativ (Muster sichtbar), aber Rampe startet bei Hellgruen statt Weiss - Minimum heisst "weniger", nicht "trocken"
     const pos=[16.6667,50,83.3333];let lbls="";
     g.forEach((row,i)=>row.forEach((v,k)=>{
       const dunkel=v<15;                         // heller Grund (wenig Regen) -> dunkle Zahl
@@ -11295,7 +11326,7 @@ function renderAirGrid(air){
       <div class="krow"><input type="range" id="hSlider" min="0" max="50" step="1" aria-label="Zuschlag der Spitzenkurve">
         <div class="kinfo"><span id="hWert"></span><button type="button" id="hAuto" class="kbtn" title="zurueck auf 20 %">auto</button></div></div></div><div class="uvdiag" id="uvHaupt"></div><details class="uvmehr"><summary>Rechenwege</summary><div class="uvdiag"><span id="atmDamp"></span><span id="ccDiag"></span></div><div class="uvnote">Säulen = reale UV bis jetzt (max. möglich × gemessener Wolkendurchlass: DWD-Globalstrahlung alle 10 Minuten, ersatzweise Sonnenschein alle 10 Minuten, dazwischen interpoliert; sonst Sonnenschein je Stunde) · dicke Kurve = max. möglich bei klarem Himmel · ab UV 3 (grün) = Vitamin-D möglich${LOC.isWettenberg?' · amtliche Messung siehe unten':''}</div></details><div class="uvvd" id="vdZeile">${vdLine}</div></div>`;
     const _bfsSt=bfsNearest();
-    if(_bfsSt)html+=`<div class="tile wide bfscard" id="bfsCard"><div class="k">Amtlich gemessen · BfS ${_bfsSt.name}${_bfsSt.dist>2?" · "+_bfsSt.dist.toFixed(0)+" km":""}</div><div class="bfswrap"><img id="bfsUv" src="https://uvi.bfs.de/Tagesgrafiken/EEr_${encodeURIComponent(_bfsSt.slug)}_${uvDayOffset===0?'today':'yesterday'}.png?ts=${_bfsTs}" alt="UV-Index-Tagesverlauf der n\u00e4chsten BfS-Messstation" onload="var f=document.getElementById('bfsFb');if(f)f.style.display='none';if(window.syncUV)syncUV();else if(window.drawBfsOverlay)drawBfsOverlay()" onerror="this.style.display='none';var f=document.getElementById('bfsFb');if(f)f.style.display='block'"><canvas id="bfsOvl" class="bfsovl"></canvas><div class="bfsfb" id="bfsFb">Amtliche BfS-Messgrafik – lädt nur auf der veröffentlichten Seite (online), nicht in der App-Vorschau.</div></div><div class="uvnote">Breitbandradiometer, 1-Minuten-Takt · echte Messung an der Station · <b style="color:${txtF("#8a8f98")}">grau</b> = DWD-Prognose · <b class="uvsw">schwarz</b> = unser Modell · <b style="color:${txtF("#c2410c")}">gestrichelt</b> = Spitzen möglich (Glocke + Zuschlag) · <span id="bfsAx" style="display:none">Achse 0–9</span> · </div><div class="uvnote">Quelle: <a href="https://www.bfs.de/DE/themen/opt/uv/uv-index/aktuelle-tagesverlaeufe/aktuelle-tagesverlaeufe.html" target="_blank" rel="noopener">BfS</a></div></div>`;
+    if(_bfsSt)html+=`<div class="tile wide bfscard" id="bfsCard"><div class="k">Amtlich gemessen · BfS ${_bfsSt.name}${_bfsSt.dist>2?" · "+_bfsSt.dist.toFixed(0)+" km":""}</div><div class="bfswrap"><img id="bfsUv" src="https://uvi.bfs.de/Tagesgrafiken/EEr_${encodeURIComponent(_bfsSt.slug)}_${uvDayOffset===0?'today':'yesterday'}.png?ts=${_bfsTs}" alt="UV-Index-Tagesverlauf der n\u00e4chsten BfS-Messstation" onload="var f=document.getElementById('bfsFb');if(f)f.style.display='none';if(window.syncUV)syncUV();else if(window.drawBfsOverlay)drawBfsOverlay()" onerror="this.style.display='none';var f=document.getElementById('bfsFb');if(f)f.style.display='block'"><canvas id="bfsOvl" class="bfsovl"></canvas><div class="bfsfb" id="bfsFb">Amtliche BfS-Messgrafik – lädt nur auf der veröffentlichten Seite (online), nicht in der App-Vorschau.</div></div><div class="uvnote">Breitbandradiometer, 1-Minuten-Takt · echte Messung an der Station · <b style="color:${txtF("#8a8f98")}">grau</b> = DWD-Prognose · <b class="uvsw">schwarz</b> = unser Modell · <b style="color:${txtF("#c2410c")}">gestrichelt</b> = Spitzen möglich (Glocke + Zuschlag)<span id="bfsAx" style="display:none"></span></div><div class="uvnote">Quelle: <a href="https://www.bfs.de/DE/themen/opt/uv/uv-index/aktuelle-tagesverlaeufe/aktuelle-tagesverlaeufe.html" target="_blank" rel="noopener">BfS</a></div></div>`;
   }
   const _uvBilder=html; html="";   // bis hierher die beiden UV-Bilder
   html+=`<div class="tile wide" id="vitdCard"><div class="k" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Vitamin-D im Jahresverlauf</span><button type="button" id="vitdHeute" class="vitd-btn" style="display:none"></button></div><canvas id="vitdCv"></canvas><div class="vitd-info" id="vitdInfo"></div><div class="uvnote" style="margin-top:6px;text-align:center">hellgr\u00fcn = UV\u200a\u2265\u200a3 bei klarem Himmel \u00b7 dunkelgr\u00fcn = Sonne\u200a\u2265\u200a45\u00b0 (Schattenregel) \u00b7 Wischen zeigt einen beliebigen Tag \u00b7 blaue Linien = Zeitumstellung</div><div class="uvnote vitd-jahr" id="vitdJahrTxt"></div></div>`; // v2.48: steht jetzt vor der Mond-Kachel
@@ -11502,7 +11533,10 @@ function drawUV(h){
     /* v4.30: nur fuer heute. In der Gestern-Ansicht ist der letzte Wert der
        von gestern Abend - "22 h alt" in Orange war ein Fehlalarm, denn der Tag
        ist vollstaendig und das Alter sagt dort nichts. */
-    const _altTxt=(_altMin<60||(typeof uvDayOffset==="number"&&uvDayOffset!==0))?"":' \u00b7 <span class="uvalt">'+altStr(_altMin)+' alt</span>';
+    /* v7.32: nur wenn TAGESLICHT fehlt. Nachts ruht der Abruf mit Absicht (21-04 UTC) - um 22:50 stand hier trotzdem
+       "Der Abruf der 10-Minuten-Werte haengt seit 21:20 Uhr", obwohl der Tag vollstaendig war. */
+    let _hellFehlt=0;for(let t=Math.max(_qL.t1,_tGel||0)+6e5,e=Date.now(),k=0;t<=e&&k<200;t+=6e5,k++)if(!isNight(t))_hellFehlt+=10;
+    const _altTxt=(_altMin<60||_hellFehlt<60||(typeof uvDayOffset==="number"&&uvDayOffset!==0))?"":' \u00b7 <span class="uvalt">'+altStr(_altMin)+' alt</span>';
     /* v6.19: bei alter Messung der Grund. Lief unser Abruf (stationen.json "aktualisiert") deutlich NACH dem letzten
        Messwert, fehlt es beim DWD; sonst haengt der Abruf selbst (wie am 03.09.2026). */
     let _altGrund="";
@@ -14217,6 +14251,7 @@ function renderBilanz(){try{
            +`<canvas id="bilCv"></canvas><div class="bil-tag" id="bilTag"></div><div class="bil-note">`;
       h+= B.heuteLuecke ? `<span class="bil-dry">Heute erst ${B.heuteLuecke.hat} von ${B.heuteLuecke.soll} Stunden im Radar-Archiv \u2013 der Tageswert ist unvollst\u00e4ndig.</span>`
         : B.heuteNass ? "Heute hat es geregnet."
+        : B.heute>=0.05 ? "Heute nur ein paar Tropfen."   /* v7.32: stand als "Heute noch trocken" direkt unter "heute 0,1 mm gefallen" */
         : B.trocken>0 ? `<span class="bil-dry">Seit ${B.trocken} Tag${B.trocken>1?"en":""} kein nennenswerter Regen.</span>`
         : "Heute noch trocken.";
       h+=`<br><span id="bilProg"></span></div>`;
@@ -14599,7 +14634,7 @@ function drawVitD(){try{
       x.fillStyle=sommer?"rgba(245,190,80,.40)":"rgba(150,175,205,.35)";
       x.fillRect(xa,sy,xb-xa,SH);
       if(xb-xa>52){
-        x.fillStyle=sommer?"#8a5b00":"#41597a";
+        x.fillStyle=_dunkel?(sommer?"#ffe2a8":"#d3e0f2"):(sommer?"#8a5b00":"#41597a");
         x.font="8.5px -apple-system,system-ui,sans-serif";
         x.textAlign="center";x.textBaseline="middle";
         x.fillText(_offMin===_offMax?"Ortszeit":(sommer?"Sommerzeit":"Winterzeit"),(xa+xb)/2,sy+SH/2+0.5);
@@ -14755,6 +14790,8 @@ const SKYEVENTS=[
  {y:2027,m:8,d:2,t:"Partielle Sonnenfinsternis",big:1,
   s:"Total \u00fcber S\u00fcdspanien, Nordafrika und \u00c4gypten (dort \u00fcber 6 Minuten) \u00b7 bei uns partiell.",
   w:"Sonnenfinsternisbrille erforderlich."},
+ {y:2028,m:1,d:12,t:"Partielle Mondfinsternis",big:0,   // v7.32: PyEphem - Maximum 5:13 MEZ, 6 % im Kernschatten, Mond 29 Grad hoch (Giessen)
+  s:"Sehr klein: gegen 5:13 Uhr taucht nur der Rand des Mondes (rund 6\u202f%) in den Kernschatten der Erde.",w:""},
  {y:2028,m:12,d:31,t:"Totale Mondfinsternis",big:1,
   s:"Silvesternacht \u00b7 die n\u00e4chste \u00fcber Deutschland sichtbare totale Mondfinsternis \u2013 Blutmond ohne Hilfsmittel beobachtbar.",w:""}
 ];
@@ -14768,10 +14805,20 @@ function skyEventNext(list,nowMs,n){
   }
   return out;
 }
+function mondEreignisse(tage){const out=[];try{
+  const j=+ymd(Date.now()).slice(0,4),bis=Date.now()+tage*864e5,da={};
+  [j,j+1].forEach(k=>mondVollmonde(k).forEach(v=>{
+    if(+v.tag.slice(0,4)!==k||da[v.tag]||v.ms>bis||!(v.sup||v.blau))return;da[v.tag]=1;
+    const q=v.tag.split("-").map(Number),fr=+dtfS("en-GB",{timeZone:TZ,hour:"2-digit",hourCycle:"h23"},v.ms)<9;
+    out.push({y:q[0],m:q[1],d:q[2],t:v.sup?(v.blau?"Supermond und Blauer Mond":"Supermond"):"Blauer Mond",big:0,w:"",
+      s:"Vollmond "+(fr?"in der Nacht zum "+q[2]+"."+q[1]+". ":"")+mondEvZeit(v.ms)+" Uhr \u00b7 "+mondEvKm(v.km)+" entfernt"
+        +(v.gr&&v.sup?" \u00b7 gr\u00f6\u00dfter Vollmond des Jahres "+k:"")+(v.blau?" \u00b7 zweiter Vollmond im Monat":"")+"."});}));
+  }catch(e){console.warn("mondEreignisse",e);}return out;}
 function renderSkyEvents(){try{
   const sec=document.getElementById("evtSec"),bd=document.getElementById("evtBody");if(!sec||!bd)return;
-  const nx=skyEventNext(SKYEVENTS,Date.now(),5);   // v2.79: vorher 3 — das
-  // naechste banner-faehige Ereignis fiel dadurch aus der Liste heraus.
+  /* v2.79: 5 statt 3 - das naechste banner-faehige Ereignis fiel sonst heraus. v7.32: dazu die Supermonde und Blauen Monde der
+     naechsten 100 Tage (mondVollmonde wie Kachel und Hinweis) - am 21.12. fehlte hier der Supermond vom 24.12. */
+  const nx=skyEventNext(SKYEVENTS.concat(mondEreignisse(100)).sort((a,b)=>(a.y-b.y)||(a.m-b.m)||(a.d-b.d)),Date.now(),6);
   if(!nx.length){sec.classList.add("hidden");return;}
   const wd=["So","Mo","Di","Mi","Do","Fr","Sa"];
   const fmt=d=>wd[d.getDay()]+". "+String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear();
