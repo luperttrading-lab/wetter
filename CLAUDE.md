@@ -4491,6 +4491,20 @@ Mondfinsternis 12.01.2028 (PyEphem: 5:13 MEZ, 6 %); Liste 6 statt 5. (8) Taupunk
 "Sommerzeit" im Vitamin-D-Bild im Dunklen lesbar; haengende Punkte in der BfS-Notiz weg. Geprueft (Playwright, echte Daten):
 Erlental Himmel 393, Huettenberg hell 393, Norden dunkel 320; UV-Hinweis mit abgeschnittener Stationsdatei. Nicht am iPhone geprueft.
 PRUEFSTAND: Chromium kommt im neuen Container DIREKT ins Netz (kein netz2 mehr noetig), Playwright nur unter Node.
+v7.33 WAECHTER (Nutzer 21.12.: "fang mit dem Waechter fuer die Datenabrufe an"): `waechter.py` + `waechter.yml` (05/11/17/21:23 UTC,
+von GitHub oft Stunden spaeter gestartet) pruefen zehn Dinge und schreiben `waechter.json` auf main: Regensummen (Alter <= 8 h),
+Sonnenmessung (4 h, nachts 15 h), Pollen (72 h), BfS-Achse (48 h), UV-Klarcheck (letzter Erfolg <= 54 h), UV-Prognose (84 h),
+Radar-Eichung (48 h), Muellkalender Norden (Termine noch >= 14 Tage bei 80 % der Kalender UND Erfolg <= 9 Tage), BfS-Stationsliste (40 Tage),
+Veroeffentlichung (Pages und version.json = Repo). Schwellen = groesste Luecke im Normalbetrieb plus Reserve, gemessen 21.12. (Radar 6 h,
+Pollen 37 h, Achse 26 h, Eichung 28 h). Moeglichst das ERGEBNIS pruefen, nicht den gruenen Haken. Geschrieben wird nur bei Aenderung
+oder nach 20 h (Lebenszeichen). GEGENPROBE an der Vergangenheit (`--jetzt 2026-11-12T18:00Z`): Klarcheck-Ausfall (ab 10.11.) waere am 12.11.
+gemeldet worden, Muellkalender (ab 30.11.) am 02.12. ANZEIGE (`WT`/`wt*` vor `renderAlerts`): gelbe Karte in `#alerts` hinter den
+Warnungen, x bis zum naechsten Tag oder bis etwas Neues ausfaellt (`waechterWeg`); nur wo eingeschaltet (`waechter`="1", Einstellungen >
+Technik, Voreinstellung AUS - andere Nutzer koennen damit nichts anfangen); dort auch der Stand und "Testmeldung oben (20 s)". Ist
+waechter.json aelter als 60 h, meldet die App den Waechter selbst. WARUM NICHT GITHUB-MAIL: alle geplanten Laeufe haben den Nutzer als
+actor, die Fehlermails gingen also an sein Konto - 41 Tage ohne Wirkung. NEUER ABRUF: in `PRUEF` (waechter.py) eintragen, Schwelle aus den
+bisherigen Luecken messen. Geprueft (Playwright): aus/an, ein und zwei Ausfaelle, alles gut, Waechter stumm, x, Neuladen, naechster Tag,
+Vorschau; Himmel/hell/dunkel, 393/320 pt. Nicht am iPhone geprueft.
 v5.26 (Nutzer: "auf Regen jetzt tippen soll das Diagramm oben aufgehen, nicht nach
 unten verweisen"): `regen.gross()` -> `kzNowGross(_kz.nowcast)`: die 25 Radarschritte
 gross, FESTE Skala 1/2/5/10... mm/h (nicht relativ zur Spitze wie in Kachel und

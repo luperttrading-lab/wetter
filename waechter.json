@@ -1,0 +1,57 @@
+{
+"stand": "2026-12-21T22:06:55Z",
+"p": [
+{
+"id": "radolan",
+"name": "Regensummen (Radar)",
+"ok": true
+},
+{
+"id": "solar10",
+"name": "Sonnenmessung (10 Minuten)",
+"ok": true
+},
+{
+"id": "pollen",
+"name": "Pollenflug",
+"ok": true
+},
+{
+"id": "bfs-achse",
+"name": "UV-Achse (BfS)",
+"ok": true
+},
+{
+"id": "uv-klarcheck",
+"name": "UV-Klarcheck",
+"ok": true
+},
+{
+"id": "uv-prognose",
+"name": "UV-Prognosevergleich",
+"ok": true
+},
+{
+"id": "regen-radar",
+"name": "Radar-Eichung",
+"ok": true
+},
+{
+"id": "muell-aurich",
+"name": "Müllkalender Norden",
+"ok": false,
+"seit": "2026-11-20T17:19:10Z",
+"text": "die Termine reichen nur noch bis etwa 24.12."
+},
+{
+"id": "bfs-stationen",
+"name": "BfS-Stationsliste",
+"ok": true
+},
+{
+"id": "seite",
+"name": "Veröffentlichung der App",
+"ok": true
+}
+]
+}
