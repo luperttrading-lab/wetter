@@ -4470,6 +4470,27 @@ Entfernung). Nur wenn die Zone des Orts von der des Geraets abweicht (`tzFremd`)
 ueber `st.dataset.mh`. Beim Scrollen (Himmel) ersetzt weiter "29° | Klar" die Zeile - dort steht keine Uhrzeit. Geprueft
 (`e/t731.py`, `e/t731c.py`): Bangkok 393/320 pt Himmel und hell, New York (-6 h), Neu-Delhi (+4,5 h), Erlental ohne Ortszeit,
 Uhr 3 min vorgedreht -> 22:39/22:40/22:42.
+v7.32 DURCHSICHT (Nutzer 21.12.: "gucken, ob du in der aktuellen Version noch irgendetwas verbessern kannst oder Ideen hast").
+(1) AKKU: seit v6.72 (13.11.) zeichnete die Seite im Ruhezustand 60-mal je Sekunde neu. `hiPruefen` nahm beim Umbau des Himmels die
+alte Szene aus dem Dokument, die ENDLOSEN Web-Animationen ihrer Sterne liefen aber verwaist weiter (schon die Startszene hat welche,
+auch unter geschlossener Decke) - und jeder Neubau in der Daemmerung brachte bis zu 140 weitere. Jetzt `hiSzeneWeg(s)`: erst
+`_fa.cancel()`, dann entfernen. Gemessen (Chromium ohne GPU, bedeckt, Ruhe): Hauptfaden 33 -> 3 %, 180 -> 14 Bilder in 3 s; klare
+Nacht nach einem Neubau 289 -> 0 verwaiste Animationen, Sterne funkeln weiter. REGEL: wer ein Element mit `iterations:Infinity`
+entfernt, beendet vorher die Animation; `document.getAnimations()` zeigt verwaiste NICHT an (darum fiel es nie auf) - gefunden ueber
+die Ablaufspur ("Commit" je Sekunde) und Eingrenzen der Versionskopien. Glanz des Knopfs "Uebernehmen" endet nach 60 Umlaeufen.
+(2) Boeenpfeil der Stundenleiste zeigt jetzt die Richtung, in die der Wind weht (`svgBoe(d)`, vorher immer nach NO, auch bei Ostwind);
+ohne Richtung zwei Windstriche. (3) Temperaturverlauf: unter den Schildern des Cursors keine Beschriftung mehr ("jetzt", "Mo", "Di"
+schauten angeschnitten hervor), jetzt-Linie in den dunklen Ansichten hell. (4) UV-Hinweis "Der Abruf haengt / x h alt" nur, wenn
+mindestens 60 min TAGESLICHT fehlen (nachts ruht der Abruf mit Absicht). (5) Regenbilanz: 0,05-0,2 mm heisst "Heute nur ein paar
+Tropfen." statt "Heute noch trocken." unter "heute 0,1 mm gefallen". (6) Regen im Umkreis: Standortpunkt aus den Koordinaten des Orts
+(`radolanGitter`, gegen radolan_regen.py gleich) - war fest Erlental, in Huettenberg und Norden rund 0,9 km daneben; "Verteilung"
+erst ab 1 mm Spanne mit voller Tiefe; Titel, Massstab, Windrose in den dunklen Ansichten lesbar. (7) Besondere Ereignisse:
+Supermonde und Blaue Monde der naechsten 100 Tage (`mondEreignisse`, am 21.12. fehlte der vom 24.12.), dazu die kleine
+Mondfinsternis 12.01.2028 (PyEphem: 5:13 MEZ, 6 %); Liste 6 statt 5. (8) Taupunkt unter 10 Grad: "Luft gesaettigt" (ab 97 %) bzw.
+"nicht schwuel" statt "angenehm trocken" neben 100 % Feuchte. (9) Sonnenstunden "0 h" statt "-", wenn Daten da sind; Wort
+"Sommerzeit" im Vitamin-D-Bild im Dunklen lesbar; haengende Punkte in der BfS-Notiz weg. Geprueft (Playwright, echte Daten):
+Erlental Himmel 393, Huettenberg hell 393, Norden dunkel 320; UV-Hinweis mit abgeschnittener Stationsdatei. Nicht am iPhone geprueft.
+PRUEFSTAND: Chromium kommt im neuen Container DIREKT ins Netz (kein netz2 mehr noetig), Playwright nur unter Node.
 v5.26 (Nutzer: "auf Regen jetzt tippen soll das Diagramm oben aufgehen, nicht nach
 unten verweisen"): `regen.gross()` -> `kzNowGross(_kz.nowcast)`: die 25 Radarschritte
 gross, FESTE Skala 1/2/5/10... mm/h (nicht relativ zur Spitze wie in Kachel und
