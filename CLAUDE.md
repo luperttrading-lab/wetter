@@ -1217,6 +1217,15 @@ Sonne (MOSMIX `sunshine` >= ~10 min) mit Klar-Durchlass rechnen, nur fuer die
 Zahl "erw.", nicht fuer die Saeulen - dann 2-3 Wochen vorwaerts vergleichen.
 ERLEDIGT in v6.06 auf anderem Weg (Potenz auf roh/klar, p = 0,6) - siehe die Notiz v6.06.
 
+**AUSFALL 10.11.-20.12.2026 (behoben 21.12.):** v6.06 machte aus `const BFS_UV_STATIONS` ein `var`; `uv_klarcheck.py` und
+`uv_durchlass.py` suchten woertlich nach "const" und brachen 41 Laeufe lang mit "BFS_UV_STATIONS nicht gefunden" ab. Die Tage
+09.11.-19.12. fehlen in `uv_klarlog.json` und `uv_durchlasslog.json` fuer immer (das BfS haelt nur heute und gestern vor) - die
+Winterbilanz im April hat diese Luecke. Jetzt `(?:const|let|var)`. REGEL: wer eine Variable umbenennt oder umdeklariert,
+sucht sie auch in den *.py-Skripten. Gleichzeitig scheiterte `muell_aurich.py` seit 30.11. (Listen statt Tupel aus json.loads,
+nur wenn eine Strasse einheitlich ist UND schon eine alte Datei liegt - darum lief der erste Lauf); ausserdem verglich die
+Stichprobe bei vereinten Strassen Tonnen, die das gepruefte Haus nicht hat (haette jede Woche einen vollen Lauf ausgeloest).
+Beides fiel niemandem auf, weil fehlgeschlagene Laeufe nirgends gemeldet werden.
+
 ### Erledigt (v4.33): Vitamin D - zweite Flaeche fuer Sonne >= 45 Grad
 
 Das Jahresbild zeigt jetzt zwei Flaechen: hellgruen UV >= 3 bei klarem Himmel,

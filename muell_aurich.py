@@ -199,7 +199,7 @@ def strasse_lesen(gem, ort, strasse, cache):
     if not kals:
         return None
     if len(kals) == 1:
-        return ("all", json.loads(kals.pop()))
+        return ("all", [tuple(x) for x in json.loads(kals.pop())])   # JSON macht aus Paaren Listen
     v = vereinen([[tuple(x) for x in json.loads(k)] for k in kals])
     if v:
         return ("all", v)
@@ -292,6 +292,9 @@ def probe_noetig(alt, heute):
                 continue
             neu = [e for e in (kalender(gem, ort, k, nums[0]) or []) if e[0] >= ab]
             vor = [e for e in (alt_kalender(alt, gem, k) or []) if e[0] >= ab]
+            # vereinte Strassen (vereinen) tragen auch Tonnen, die gerade dieses Haus nicht hat - nur seine vergleichen
+            hat = {e[1] for e in neu}
+            vor = [e for e in vor if e[1] in hat]
             if neu != vor:
                 print("Probe", k, "weicht ab - voller Lauf")
                 return True
@@ -340,6 +343,7 @@ def main():
         """vergangene Woche aus der alten Datei behalten (der neue Jahreskalender beginnt im Januar)."""
         if not alt:
             return kal
+        kal = [tuple(e) for e in kal]
         da = set(kal)
         for e in alt_kalender(alt, gem, strasse, hnr) or []:
             if e[0] >= bleib and e[0] < (kal[0][0] if kal else "99999999") and e not in da:
