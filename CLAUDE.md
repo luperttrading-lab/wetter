@@ -4505,6 +4505,24 @@ waechter.json aelter als 60 h, meldet die App den Waechter selbst. WARUM NICHT G
 actor, die Fehlermails gingen also an sein Konto - 41 Tage ohne Wirkung. NEUER ABRUF: in `PRUEF` (waechter.py) eintragen, Schwelle aus den
 bisherigen Luecken messen. Geprueft (Playwright): aus/an, ein und zwei Ausfaelle, alles gut, Waechter stumm, x, Neuladen, naechster Tag,
 Vorschau; Himmel/hell/dunkel, 393/320 pt. Nicht am iPhone geprueft.
+v7.34 ANSCHLUSS DER VORHERSAGE AN DIE MESSUNG (Nutzer 21.12.): `anschluss()` / `anschlussAnwenden()` / `ANS`. Fehler = Messung minus
+MOSMIX DERSELBEN Station zur Zeit der Messung (Bright Sky `/weather?source_id=<Vorhersagequelle>` gibt die reine Vorhersage auch fuer die
+letzten Stunden heraus, linear interpoliert), dazu exp(-h/7) auf alle Vorhersagezeilen von `chartRows`: Stundenleiste, Temperaturverlauf,
+Autoscheibe. Taupunkt mit eigenem Fehler, nie ueber der Temperatur. Rohwerte `r._tRoh`/`r._dRoh`. GEMESSEN: Giessen 21 Tage Herbst (Zweig
+ruc-daten) und ohne Nachstellen 75 Stationen am 20./21.12. (31 050 Paare): MAE nach 1/2/3/4 h 0,62/0,64/0,65/0,66 -> 0,33/0,45/0,53/0,58,
+besser an 74/73/64/52 von 75 Stationen, ab ~6 h kein Gewinn, kein Schaden. tau 6-7 am besten (Dezember 7, Giessen 10 bei flachem
+Optimum). Taupunkt 0,57 -> 0,30 nach 1 h. Uebertragung auf einen Nachbarort bis 35 km: Faktor 0,92 (`ANS_MAX_KM`). SOMMER NICHT GEPRUEFT -
+`python3 tools/anschluss_pruefen.py` (~1 min) wiederholt den Vergleich mit den letzten zwei Tagen.
+ORTSSTUFE, kein Vorhersagefehler: Norden 21.12. "jetzt 6,5 / 23 Uhr 4,9" - gemessen auf NORDERNEY, Vorhersage fuer Norden-Leybuchtpolder;
+gegen die Vorhersage FUER Norderney lag die Messung nur 0,3 Grad daneben. Die Stufe bleibt (6,5 -> 5,2). Daten dazu (Paare bis 100 m
+Hoehenunterschied, 20-35 km, nur 6 Paare): Messung der Nachbarstation als Wert fuer den Ort 1,06 Grad daneben, Messung + Unterschied der
+beiden Vorhersagen 0,53 - dem Nutzer als naechster Schritt angeboten (oben "~5,2 geschaetzt" statt 6,5). NEBENFUND: die Stationszeile nannte in Norden
+02763 Leybuchtpolder (misst nur Regen), die Temperatur kommt per `fallback_source_ids` von Norderney - jetzt steht die Station der
+Temperatur da (`pt._tQ`). Bright Sky fuehrt je WMO-Nummer auch ABGELAUFENE Vorhersagequellen (Giessen 53136, HTTP 404) - `last_record`
+in der Zukunft verlangen. BEOBACHTUNG fuer spaeter: Open-Meteo best_match lag in Giessen bei der Temperatur besser als MOSMIX (1 h 0,55 gegen
+0,66, 6 h 0,72 gegen 0,96, 13 h 0,95 gegen 1,12) - die Stundenleiste nutzt MOSMIX. Stand der Korrektur: Einstellungen > Technik.
+Geprueft (Playwright): Erlental, Huettenberg, Norden, Berlin, Buenos Aires (ohne Anschluss), Messung um +2 / -2 Grad verstellt, stilles Nachladen
+ohne Aufflackern der Rohwerte; Himmel/hell/dunkel. Nicht am iPhone geprueft.
 v5.26 (Nutzer: "auf Regen jetzt tippen soll das Diagramm oben aufgehen, nicht nach
 unten verweisen"): `regen.gross()` -> `kzNowGross(_kz.nowcast)`: die 25 Radarschritte
 gross, FESTE Skala 1/2/5/10... mm/h (nicht relativ zur Spitze wie in Kachel und
