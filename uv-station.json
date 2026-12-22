@@ -1,19 +1,19 @@
 {
- "stand": "2026-12-20",
+ "stand": "2026-12-21",
  "waechter": {
   "stationen": 34,
   "breite": {
-   "steigung": 0.01,
-   "fehler": 0.0097,
-   "t": 1.03
+   "steigung": 0.0092,
+   "fehler": 0.0101,
+   "t": 0.91
   },
   "hoehe": {
-   "steigung": 0.0322,
-   "fehler": 0.0393,
-   "t": 0.82
+   "steigung": 0.0261,
+   "fehler": 0.0409,
+   "t": 0.64
   },
-  "mittel": 0.962,
-  "reststreuung": 0.097,
+  "mittel": 0.964,
+  "reststreuung": 0.101,
   "schwelle_t": 3.0,
   "alarm": false,
   "hinweis": "kein Trend"
@@ -82,15 +82,15 @@
   },
   "Fichtelberg": {
    "faktor": 0.8,
-   "roh": 0.787,
-   "tage": 20,
+   "roh": 0.738,
+   "tage": 13,
    "vorlaeufig": false,
-   "streuung": 0.092,
+   "streuung": 0.094,
    "klare_tage": 13,
-   "teiltage": 7,
-   "teiltage_verworfen": 0,
-   "von": "2026-09-05",
-   "bis": "2026-11-07"
+   "teiltage": 0,
+   "teiltage_verworfen": 8,
+   "von": "2026-09-06",
+   "bis": "2026-11-06"
   },
   "Goerlitz": {
    "faktor": 0.914,
