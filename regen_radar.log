@@ -1,35 +1,35 @@
-Radar-Eichung an den Bodenmessern, 21.12.2026 21:48 UTC
+Radar-Eichung an den Bodenmessern, 22.12.2026 07:54 UTC
   Giessen/Wettenberg        0 Paare  (GIESSEN)
-  Frankfurt/Main            2 Paare  (FRANKFURT/M)
-  Kassel                    0 Paare  (SCHAUENBURG-ELGERSH.)
-  Koeln/Bonn                2 Paare  (KOELN/BONN)
-  Dortmund                  2 Paare  (WALTROP-ABDINGHOF)
+  Frankfurt/Main            1 Paare  (FRANKFURT/M)
+  Kassel                    1 Paare  (SCHAUENBURG-ELGERSH.)
+  Koeln/Bonn                0 Paare  (KOELN/BONN)
+  Dortmund                  0 Paare  (WALTROP-ABDINGHOF)
   Muenster/Osnabrueck       0 Paare  (MUENSTER/OSNABR.)
   Hamburg-Fuhlsbuettel      0 Paare  (HAMBURG-FU.)
   Bremen                    0 Paare  (BREMEN)
-  Hannover                  1 Paare  (HANNOVER)
-  Berlin-Tegel              0 Paare  (BERLIN-TEGEL)
+  Hannover                  0 Paare  (HANNOVER)
+  Berlin-Tegel              1 Paare  (BERLIN-TEGEL)
   Leipzig/Halle             0 Paare  (LEIPZIG/SCHKEUDITZ)
   Dresden-Klotzsche         0 Paare  (DRESDEN/FLUGHAFEN)
   Erfurt-Weimar             0 Paare  (ERFURT)
   Nuernberg                 0 Paare  (NUERNBERG)
   Muenchen-Flughafen        0 Paare  (MUENCHEN-FL.)
-  Stuttgart-Echterdingen    2 Paare  (STUTTGART-ECHT.)
+  Stuttgart-Echterdingen    0 Paare  (STUTTGART-ECHT.)
   Karlsruhe/Rheinstetten    0 Paare  (RHEINSTETTEN)
-  Trier-Petrisberg          2 Paare  (TRIER)
-  Saarbruecken              1 Paare  (SAARBRUECKEN)
-  Freiburg                  2 Paare  (FREIBURG)
-gesammelt: 14 Paare
+  Trier-Petrisberg          0 Paare  (TRIER)
+  Saarbruecken              0 Paare  (SAARBRUECKEN)
+  Freiburg                  0 Paare  (FREIBURG)
+gesammelt: 3 Paare
 
 Klasse     Paare    roh   Faktor      25 %      75 %     Messung       Radar
-niesel       428   1958     1.75      1.05      3.33     0.30 mm     0.22 mm
-leicht       389    442     0.98      0.61      1.37     0.90 mm     0.87 mm
+niesel       425   1920     1.75      1.05      3.33     0.30 mm     0.22 mm
+leicht       383    436     0.98      0.61      1.37     0.90 mm     0.87 mm
 regen         44     45     0.82      0.62      1.04     2.65 mm     3.33 mm
 
-Radar sah nichts, Station mass etwas: 57 von 2502 Paaren (Median 0.10 mm)
+Radar sah nichts, Station mass etwas: 57 von 2458 Paaren (Median 0.10 mm)
 Umgekehrt - Radar sah etwas, am Boden kam nichts an:
-  Radarsumme bis  0 1      1107 Stunden, davon 941 trocken (85 %)
-  Radarsumme 0 1 bis  0 25 546 Stunden, davon 295 trocken (54 %)
-  Radarsumme 0 25 bis  0 5 305 Stunden, davon  70 trocken (23 %)
-  Radarsumme ab 0 5        487 Stunden, davon  36 trocken (7 %)
-regen-radar.json geschrieben (3 von 3 Klassen belegt, 60 Tage, 2502 Paare)
+  Radarsumme bis  0 1      1084 Stunden, davon 919 trocken (85 %)
+  Radarsumme 0 1 bis  0 25 534 Stunden, davon 286 trocken (54 %)
+  Radarsumme 0 25 bis  0 5 302 Stunden, davon  69 trocken (23 %)
+  Radarsumme ab 0 5        481 Stunden, davon  36 trocken (7 %)
+regen-radar.json geschrieben (3 von 3 Klassen belegt, 60 Tage, 2458 Paare)
