@@ -1,16 +1,16 @@
 {
- "stand": "2026-12-21",
+ "stand": "2026-12-22",
  "waechter": {
   "stationen": 34,
   "breite": {
-   "steigung": 0.0092,
+   "steigung": 0.009,
    "fehler": 0.0101,
-   "t": 0.91
+   "t": 0.89
   },
   "hoehe": {
-   "steigung": 0.0261,
-   "fehler": 0.0409,
-   "t": 0.64
+   "steigung": 0.0258,
+   "fehler": 0.041,
+   "t": 0.63
   },
   "mittel": 0.964,
   "reststreuung": 0.101,
@@ -57,16 +57,16 @@
    "bis": "2026-10-30"
   },
   "Duderstadt_B": {
-   "faktor": 0.874,
-   "roh": 0.87,
-   "tage": 13,
+   "faktor": 0.871,
+   "roh": 0.867,
+   "tage": 14,
    "vorlaeufig": false,
-   "streuung": 0.066,
-   "klare_tage": 13,
+   "streuung": 0.072,
+   "klare_tage": 14,
    "teiltage": 0,
    "teiltage_verworfen": 11,
    "von": "2026-09-06",
-   "bis": "2026-11-06"
+   "bis": "2026-12-22"
   },
   "Eckernfoerde": {
    "faktor": 1.089,
@@ -105,16 +105,16 @@
    "bis": "2026-11-08"
   },
   "Hohenpeissenberg": {
-   "faktor": 1.079,
+   "faktor": 1.08,
    "roh": 1.081,
-   "tage": 28,
+   "tage": 29,
    "vorlaeufig": false,
    "streuung": 0.029,
-   "klare_tage": 21,
+   "klare_tage": 22,
    "teiltage": 7,
    "teiltage_verworfen": 0,
    "von": "2026-09-04",
-   "bis": "2026-10-27"
+   "bis": "2026-12-22"
   },
   "Klippeneck": {
    "faktor": 0.905,
@@ -124,7 +124,7 @@
    "streuung": 0.096,
    "klare_tage": 20,
    "teiltage": 0,
-   "teiltage_verworfen": 14,
+   "teiltage_verworfen": 15,
    "von": "2026-09-04",
    "bis": "2026-11-08"
   },
@@ -153,28 +153,28 @@
    "bis": "2026-11-08"
   },
   "Salzgitter": {
-   "faktor": 0.943,
-   "roh": 0.942,
-   "tage": 24,
+   "faktor": 0.934,
+   "roh": 0.932,
+   "tage": 16,
    "vorlaeufig": false,
-   "streuung": 0.05,
+   "streuung": 0.052,
    "klare_tage": 16,
-   "teiltage": 8,
-   "teiltage_verworfen": 0,
+   "teiltage": 0,
+   "teiltage_verworfen": 9,
    "von": "2026-09-06",
    "bis": "2026-11-06"
   },
   "Schneefernerhaus": {
    "faktor": 1.053,
    "roh": 1.054,
-   "tage": 33,
+   "tage": 34,
    "vorlaeufig": false,
-   "streuung": 0.167,
-   "klare_tage": 33,
+   "streuung": 0.165,
+   "klare_tage": 34,
    "teiltage": 0,
    "teiltage_verworfen": 4,
    "von": "2026-09-04",
-   "bis": "2026-11-08"
+   "bis": "2026-12-22"
   },
   "Schweinfurt_Wasserlosen": {
    "faktor": 0.8,
@@ -189,28 +189,28 @@
    "bis": "2026-11-06"
   },
   "Stuttgart": {
-   "faktor": 0.938,
-   "roh": 0.937,
-   "tage": 29,
+   "faktor": 0.935,
+   "roh": 0.935,
+   "tage": 30,
    "vorlaeufig": false,
    "streuung": 0.029,
    "klare_tage": 21,
-   "teiltage": 8,
+   "teiltage": 9,
    "teiltage_verworfen": 0,
    "von": "2026-09-04",
-   "bis": "2026-10-30"
+   "bis": "2026-12-22"
   },
   "Wurmberg_B": {
-   "faktor": 1.13,
-   "roh": 1.134,
-   "tage": 13,
+   "faktor": 1.125,
+   "roh": 1.129,
+   "tage": 14,
    "vorlaeufig": false,
-   "streuung": 0.039,
-   "klare_tage": 13,
+   "streuung": 0.043,
+   "klare_tage": 14,
    "teiltage": 0,
    "teiltage_verworfen": 11,
    "von": "2026-09-06",
-   "bis": "2026-11-06"
+   "bis": "2026-12-22"
   },
   "Zingst": {
    "faktor": 0.918,

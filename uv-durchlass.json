@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-21",
- "tage": 62,
+ "stand": "2026-12-22",
+ "tage": 63,
  "regel": "UV = Klarhimmel x Durchlass^p, p je Sonnenschein-Klasse; Regression ln(q)=p*ln(dl), ab 40 Punkten und r2 0.30. Die App liest p_gesamt (alle Klassen zusammen).",
  "klassen": {
   "voll": {
@@ -17,17 +17,17 @@
   }
  },
  "p_gesamt": {
-  "punkte": 33286,
+  "punkte": 33287,
   "p_roh": 0.654,
   "r2": 0.783,
   "fehler": 0.002,
   "dl_mittel": 0.548,
   "p": 0.654,
-  "tage": 62
+  "tage": 63
  },
  "kurve": {
-  "punkte": 41717,
-  "tage": 62,
+  "punkte": 41718,
+  "tage": 63,
   "kurve": [
    [
     0.085,
@@ -61,7 +61,7 @@
    ],
    [
     0.375,
-    0.547,
+    0.548,
     2026
    ],
    [
@@ -97,7 +97,7 @@
    [
     0.725,
     0.808,
-    1593
+    1594
    ],
    [
     0.774,
@@ -111,7 +111,7 @@
    ],
    [
     0.876,
-    0.907,
+    0.908,
     1827
    ],
    [
@@ -121,7 +121,7 @@
    ],
    [
     0.978,
-    0.973,
+    0.974,
     4860
    ],
    [
@@ -138,13 +138,13 @@
    "fehler_alt_pz": 13.2,
    "tagesbias_neu_pz": [
     -13.3,
-    0.8,
-    12.2
+    0.9,
+    12.1
    ],
    "tagesbias_alt_pz": [
-    -13.1,
+    -13.0,
     0.2,
-    12.4
+    12.7
    ]
   }
  },
@@ -158,7 +158,7 @@
    "dl_mittel": 0.882
   },
   "teils": {
-   "punkte": 8660,
+   "punkte": 8661,
    "p": 0.601,
    "p_roh": 0.601,
    "r2": 0.466,
@@ -192,7 +192,7 @@
    "max": 1.899
   },
   "teils": {
-   "punkte": 8816,
+   "punkte": 8817,
    "spitze": 1.083,
    "p90": 1.262,
    "max": 2.608
@@ -228,7 +228,7 @@
    "sonne": 10.0
   },
   "mittel": {
-   "punkte": 5959,
+   "punkte": 5960,
    "spitze": 1.049,
    "p90": 1.154,
    "sonnig_n": 2692,
