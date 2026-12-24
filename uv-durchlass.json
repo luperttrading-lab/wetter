@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-22",
- "tage": 63,
+ "stand": "2026-12-23",
+ "tage": 64,
  "regel": "UV = Klarhimmel x Durchlass^p, p je Sonnenschein-Klasse; Regression ln(q)=p*ln(dl), ab 40 Punkten und r2 0.30. Die App liest p_gesamt (alle Klassen zusammen).",
  "klassen": {
   "voll": {
@@ -17,17 +17,17 @@
   }
  },
  "p_gesamt": {
-  "punkte": 33287,
+  "punkte": 33294,
   "p_roh": 0.654,
   "r2": 0.783,
   "fehler": 0.002,
   "dl_mittel": 0.548,
   "p": 0.654,
-  "tage": 63
+  "tage": 64
  },
  "kurve": {
-  "punkte": 41718,
-  "tage": 63,
+  "punkte": 41725,
+  "tage": 64,
   "kurve": [
    [
     0.085,
@@ -71,8 +71,8 @@
    ],
    [
     0.476,
-    0.656,
-    2100
+    0.657,
+    2104
    ],
    [
     0.524,
@@ -82,12 +82,12 @@
    [
     0.574,
     0.732,
-    1874
+    1875
    ],
    [
     0.625,
     0.764,
-    1646
+    1648
    ],
    [
     0.675,
@@ -166,7 +166,7 @@
    "dl_mittel": 0.691
   },
   "keine": {
-   "punkte": 19016,
+   "punkte": 19023,
    "p": 0.656,
    "p_roh": 0.656,
    "r2": 0.824,
