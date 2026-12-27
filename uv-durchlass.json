@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-23",
- "tage": 64,
+ "stand": "2026-12-26",
+ "tage": 65,
  "regel": "UV = Klarhimmel x Durchlass^p, p je Sonnenschein-Klasse; Regression ln(q)=p*ln(dl), ab 40 Punkten und r2 0.30. Die App liest p_gesamt (alle Klassen zusammen).",
  "klassen": {
   "voll": {
@@ -17,17 +17,17 @@
   }
  },
  "p_gesamt": {
-  "punkte": 33294,
+  "punkte": 33308,
   "p_roh": 0.654,
   "r2": 0.783,
   "fehler": 0.002,
   "dl_mittel": 0.548,
   "p": 0.654,
-  "tage": 64
+  "tage": 65
  },
  "kurve": {
-  "punkte": 41725,
-  "tage": 64,
+  "punkte": 41741,
+  "tage": 65,
   "kurve": [
    [
     0.085,
@@ -62,7 +62,7 @@
    [
     0.375,
     0.548,
-    2026
+    2028
    ],
    [
     0.425,
@@ -71,8 +71,8 @@
    ],
    [
     0.476,
-    0.657,
-    2104
+    0.656,
+    2108
    ],
    [
     0.524,
@@ -82,7 +82,7 @@
    [
     0.574,
     0.732,
-    1875
+    1877
    ],
    [
     0.625,
@@ -91,8 +91,8 @@
    ],
    [
     0.675,
-    0.787,
-    1506
+    0.786,
+    1507
    ],
    [
     0.725,
@@ -111,7 +111,7 @@
    ],
    [
     0.876,
-    0.908,
+    0.907,
     1827
    ],
    [
@@ -122,7 +122,7 @@
    [
     0.978,
     0.974,
-    4860
+    4867
    ],
    [
     1.023,
@@ -139,7 +139,7 @@
    "tagesbias_neu_pz": [
     -13.3,
     0.9,
-    12.1
+    12.0
    ],
    "tagesbias_alt_pz": [
     -13.0,
@@ -150,7 +150,7 @@
  },
  "p": {
   "voll": {
-   "punkte": 6752,
+   "punkte": 6757,
    "p": null,
    "p_roh": 0.604,
    "r2": 0.179,
@@ -166,7 +166,7 @@
    "dl_mittel": 0.691
   },
   "keine": {
-   "punkte": 19023,
+   "punkte": 19032,
    "p": 0.656,
    "p_roh": 0.656,
    "r2": 0.824,
@@ -175,7 +175,7 @@
   }
  },
  "tagesgang": {
-  "punkte": 10765,
+  "punkte": 10772,
   "stationen": 22,
   "steigung": -0.0055,
   "fehler": 0.0005,
@@ -186,7 +186,7 @@
  },
  "spitzen": {
   "voll": {
-   "punkte": 14196,
+   "punkte": 14203,
    "spitze": 1.034,
    "p90": 1.106,
    "max": 1.899
@@ -198,7 +198,7 @@
    "max": 2.608
   },
   "keine": {
-   "punkte": 18099,
+   "punkte": 18108,
    "spitze": 1.08,
    "p90": 1.248,
    "max": 2.914
@@ -206,10 +206,10 @@
  },
  "wolkenart": {
   "klar": {
-   "punkte": 5560,
+   "punkte": 5567,
    "spitze": 1.029,
    "p90": 1.095,
-   "sonnig_n": 4920,
+   "sonnig_n": 4927,
    "sonnig_spitze": 1.027,
    "sonnig_p90": 1.073,
    "q": 0.958,
@@ -239,7 +239,7 @@
    "sonne": 6.0
   },
   "tief": {
-   "punkte": 22865,
+   "punkte": 22874,
    "spitze": 1.08,
    "p90": 1.253,
    "sonnig_n": 5203,
