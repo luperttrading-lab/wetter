@@ -1,19 +1,19 @@
 {
- "stand": "2026-12-26",
+ "stand": "2026-12-27",
  "waechter": {
   "stationen": 34,
   "breite": {
    "steigung": 0.009,
-   "fehler": 0.0101,
-   "t": 0.89
+   "fehler": 0.01,
+   "t": 0.9
   },
   "hoehe": {
-   "steigung": 0.0256,
-   "fehler": 0.0409,
-   "t": 0.63
+   "steigung": 0.0268,
+   "fehler": 0.0405,
+   "t": 0.66
   },
-  "mittel": 0.964,
-  "reststreuung": 0.101,
+  "mittel": 0.962,
+  "reststreuung": 0.1,
   "schwelle_t": 3.0,
   "alarm": false,
   "hinweis": "kein Trend"
@@ -33,15 +33,15 @@
    "bis": "2026-12-20"
   },
   "Berlin": {
-   "faktor": 1.078,
-   "roh": 1.08,
-   "tage": 19,
+   "faktor": 1.052,
+   "roh": 1.054,
+   "tage": 13,
    "vorlaeufig": false,
-   "streuung": 0.055,
+   "streuung": 0.056,
    "klare_tage": 13,
-   "teiltage": 6,
-   "teiltage_verworfen": 0,
-   "von": "2026-09-17",
+   "teiltage": 0,
+   "teiltage_verworfen": 7,
+   "von": "2026-09-23",
    "bis": "2026-11-05"
   },
   "Chieming": {
@@ -208,7 +208,7 @@
    "streuung": 0.043,
    "klare_tage": 14,
    "teiltage": 0,
-   "teiltage_verworfen": 11,
+   "teiltage_verworfen": 12,
    "von": "2026-09-06",
    "bis": "2026-12-22"
   },
@@ -232,7 +232,7 @@
    "streuung": 0.055,
    "klare_tage": 9,
    "teiltage": 0,
-   "teiltage_verworfen": 1,
+   "teiltage_verworfen": 2,
    "von": "2026-09-22",
    "bis": "2026-11-07"
   }
