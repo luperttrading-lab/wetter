@@ -1,27 +1,27 @@
-UV-Klarhimmel-Pruefung fuer 2026-12-27 (43 Stationen)
+UV-Klarhimmel-Pruefung fuer 2026-12-28 (43 Stationen)
 
 
-=== Modellpruefung 2026-12-27: Messspitze gegen die schwarze Kurve der App ===
+=== Modellpruefung 2026-12-28: Messspitze gegen die schwarze Kurve der App ===
 Klarheit aus der DWD-Sonnenscheindauer 11-15 Uhr (naechste Station <= 50 km)
 
 Giessen-Gruppe         Breite Hoehe  Sonne | schwarz   Mess  Verh.
-Gießen                  50.60   203   75 % |    0.48   0.46   -6 %
-Bonn                    50.70    67   57 % |    0.48   0.64  +34 %
-Andernach               50.44    71   86 % |    0.53   0.48  -10 %
-Fichtelberg             50.43  1212    0 % |    0.56   0.21  -62 %
-Kulmbach                50.11   308    2 % |    0.48   0.40  -17 %
-Görlitz                 51.15   212    3 % |    0.44   0.00      -
-Schweinfurt (Wasserlos  50.05   274    0 % |    0.48   0.29  -39 %
-Langen                  49.99   141   20 % |    0.48   0.45   -6 %
-Kassel                  51.31   174    -   |    0.44   0.42   -4 %
-Duderstadt              51.51   185   72 % |    0.39   0.00      -
-Dortmund                51.51    95   20 % |    0.44   0.44   -1 %
-Melpitz                 51.53    86   66 % |    0.44   0.43   -2 %
+Gießen                  50.60   203    8 % |    0.73   0.63  -14 %
+Bonn                    50.70    67   12 % |    0.67   0.74   +9 %
+Andernach               50.44    71    5 % |    0.72   0.63  -13 %
+Fichtelberg             50.43  1212    0 % |    0.87   0.23  -73 %
+Kulmbach                50.11   308    2 % |    0.82   0.53  -35 %
+Görlitz                 51.15   212    0 % |    0.68   0.00      -
+Schweinfurt (Wasserlos  50.05   274   11 % |    0.77   0.62  -20 %
+Langen                  49.99   141   16 % |    0.77   0.76   -2 %
+Kassel                  51.31   174    -   |    0.68   0.35  -50 %
+Duderstadt              51.51   185   28 % |    0.64   0.00      -
+Dortmund                51.51    95    1 % |    0.63   0.42  -34 %
+Melpitz                 51.53    86   20 % |    0.68   0.59  -13 %
 
 Protokoll seit 2026-09-04: 157 klare Stationstage in der Giessen-Gruppe, Messung/schwarz -9.0 % (Streuung 13.0 Pp)
   Giessen selbst an 12 klaren Tagen: +2.4 %
 
-Protokoll: 2870 Stationstage, 642 genommen, 2228 verworfen (uv-station-protokoll.json)
+Protokoll: 2911 Stationstage, 642 genommen, 2269 verworfen (uv-station-protokoll.json)
 uv-station.json: 18 Stationen mit Faktor (von 34 mit Daten)
   Fichtelberg              x0.800  (roh 0.738, 13 Tage = 13 klar + 0 teils, Streuung 0.094)
   Schweinfurt_Wasserlosen  x0.800  (roh 0.669, 15 Tage = 15 klar + 0 teils, Streuung 0.152)
@@ -49,22 +49,42 @@ Waechter (34 Stationen): Breite +0.0090 je Grad (t = +0.9), Hoehe +0.0268 je km 
   klar         5567   1.029   1.095    0.958     98%   10.0 | 4927   1.027   1.073
   hoch         2788   1.040   1.125    0.884     90%   10.0 | 2203   1.037   1.100
   mittel       5960   1.049   1.154    0.793     67%    6.0 | 2692   1.042   1.130
-  tief        22874   1.080   1.253    0.615     48%    0.0 | 5203   1.056   1.190
+  tief        22900   1.080   1.253    0.615     48%    0.0 | 5203   1.056   1.190
   gemischt     2795   1.045   1.157    0.883     88%   10.0 | 1786   1.036   1.123
 
-uv-durchlass.json geschrieben (2 von 3 Klassen belegt, 65 Tage im Log)
+uv-durchlass.json geschrieben (2 von 3 Klassen belegt, 66 Tage im Log)
 Eine Klasse ist leer; die App liest ohnehin nur p_gesamt.
 Station                     DWD Messung Verhaeltnis
-Lindenberg                 0.35   0.40     1.17  klar
-Norderney                  0.36   0.38     1.05  klar
-Dortmund                   0.44   0.44     0.99  klar
-Sylt (Tinnum)              0.31   0.29     0.96  klar
-Salzgitter                 0.38   0.35     0.91
-Langen                     0.50   0.45     0.90
-Kulmbach                   0.46   0.40     0.89
-Schauinsland               0.70   0.35     0.50
-Zugspitze (Schneefernerh   0.88   0.38     0.44
-München                    0.59   0.18     0.31
+Bonn                       0.63   0.74     1.16  klar
+Norderney                  0.49   0.48     0.97  klar
+Salzgitter                 0.61   0.59     0.97  klar
+Langen                     0.79   0.76     0.96  klar
+Sylt (Tinnum)              0.43   0.41     0.95  klar
+Melpitz                    0.65   0.59     0.91
+Zingst                     0.43   0.39     0.91
+München                    0.99   0.82     0.83
+Berlin                     0.61   0.49     0.81
+Zugspitze (Schneefernerh   1.43   0.99     0.69
+Kulmbach                   0.77   0.53     0.69
+Dortmund                   0.64   0.42     0.65
+Lindenberg                 0.61   0.35     0.56
+Schauinsland               1.09   0.38     0.35
 
-4 von 10 Stationen klar (Schwelle 0.92)
-Zu bewoelkt - keine Auswertung. Morgen erneut pruefen.
+5 von 14 Stationen klar (Schwelle 0.92)
+
+=== KLARER TAG - Auswertung ===
+
+Station                  Breite Messung     DWD    CAMS
+Langen                    49.99    0.76    0.79    0.80
+Bonn                      50.70    0.74    0.63    0.70
+Salzgitter                52.15    0.59    0.61    0.65
+Norderney                 53.71    0.48    0.49    0.50
+Sylt (Tinnum)             54.89    0.41    0.43    0.45
+
+Abweichung vom gemessenen Scheitel (5 Stationen):
+  DWD    gegen Messung:   +0.2 % (Streuung 8.1 Pp) | Breite: r=+0.432, +1.71 Pp je Grad
+  CAMS   gegen Messung:   +5.1 % (Streuung 6.3 Pp) | Breite: r=+0.455, +1.40 Pp je Grad
+
+Die Quelle mit der kleineren Abweichung und der flacheren Breitenabhaengigkeit trifft die Realitaet besser.
+
+Rohdaten: uv_klarcheck_2026-12-28.json
