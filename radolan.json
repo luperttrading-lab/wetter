@@ -1,7 +1,7 @@
 {
   "datum": "2026-12-30",
   "summe_mm": 0.0,
-  "stunden_ok": 10,
+  "stunden_ok": 11,
   "stunden_erwartet": 11,
   "stunden": [
     {
@@ -46,8 +46,7 @@
     },
     {
       "stunde": "11:00",
-      "mm": null,
-      "status": "noch nicht verfuegbar"
+      "mm": 0.0
     }
   ],
   "umgebung_3x3": [
@@ -134,7 +133,7 @@
     "datum": "2026-12-29",
     "mm": 0.27
   },
-  "aktualisiert": "2026-12-30T10:07:00+00:00",
+  "aktualisiert": "2026-12-30T10:37:01+00:00",
   "quelle": "DWD RADOLAN-RW (1 km, stationsgeeicht)",
   "methode": "bilinear, 50.6480N 8.6741E",
   "orte": {
@@ -144,7 +143,7 @@
       "lon": 8.6740943,
       "datum": "2026-12-30",
       "summe_mm": 0.0,
-      "stunden_ok": 10,
+      "stunden_ok": 11,
       "stunden_erwartet": 11,
       "stunden": [
         {
@@ -189,8 +188,7 @@
         },
         {
           "stunde": "11:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.0
         }
       ],
       "umgebung_3x3": [
@@ -285,7 +283,7 @@
       "lon": 8.6226918,
       "datum": "2026-12-30",
       "summe_mm": 0.0,
-      "stunden_ok": 10,
+      "stunden_ok": 11,
       "stunden_erwartet": 11,
       "stunden": [
         {
@@ -330,8 +328,7 @@
         },
         {
           "stunde": "11:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.0
         }
       ],
       "umgebung_3x3": [
@@ -425,8 +422,8 @@
       "lat": 53.5941,
       "lon": 7.2066,
       "datum": "2026-12-30",
-      "summe_mm": 9.29,
-      "stunden_ok": 10,
+      "summe_mm": 9.39,
+      "stunden_ok": 11,
       "stunden_erwartet": 11,
       "stunden": [
         {
@@ -471,8 +468,7 @@
         },
         {
           "stunde": "11:00",
-          "mm": null,
-          "status": "noch nicht verfuegbar"
+          "mm": 0.1
         }
       ],
       "umgebung_3x3": [
@@ -516,7 +512,7 @@
               754,
               332
             ],
-            "mm": 9.1,
+            "mm": 9.2,
             "eigenes": true
           },
           {
@@ -524,7 +520,7 @@
               754,
               333
             ],
-            "mm": 9.4,
+            "mm": 9.5,
             "eigenes": false
           }
         ],
@@ -534,7 +530,7 @@
               753,
               331
             ],
-            "mm": 12.4,
+            "mm": 12.5,
             "eigenes": false
           },
           {
@@ -542,7 +538,7 @@
               753,
               332
             ],
-            "mm": 11.5,
+            "mm": 11.6,
             "eigenes": false
           },
           {
@@ -550,14 +546,14 @@
               753,
               333
             ],
-            "mm": 11.5,
+            "mm": 11.6,
             "eigenes": false
           }
         ]
       ],
       "letzter_regen": {
         "datum": "2026-12-30",
-        "mm": 9.29
+        "mm": 9.39
       },
       "methode": "bilinear, 53.5941N 7.2066E"
     }
