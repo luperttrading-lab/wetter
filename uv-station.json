@@ -1,18 +1,18 @@
 {
- "stand": "2026-12-29",
+ "stand": "2026-12-30",
  "waechter": {
   "stationen": 34,
   "breite": {
-   "steigung": 0.009,
+   "steigung": 0.0092,
    "fehler": 0.01,
-   "t": 0.9
+   "t": 0.92
   },
   "hoehe": {
-   "steigung": 0.0272,
+   "steigung": 0.0279,
    "fehler": 0.0405,
-   "t": 0.67
+   "t": 0.69
   },
-  "mittel": 0.962,
+  "mittel": 0.961,
   "reststreuung": 0.1,
   "schwelle_t": 3.0,
   "alarm": false,
@@ -106,15 +106,15 @@
   },
   "Hohenpeissenberg": {
    "faktor": 1.08,
-   "roh": 1.081,
-   "tage": 31,
+   "roh": 1.082,
+   "tage": 32,
    "vorlaeufig": false,
-   "streuung": 0.039,
-   "klare_tage": 23,
+   "streuung": 0.04,
+   "klare_tage": 24,
    "teiltage": 8,
    "teiltage_verworfen": 0,
    "von": "2026-09-04",
-   "bis": "2026-12-29"
+   "bis": "2026-12-30"
   },
   "Klippeneck": {
    "faktor": 0.906,
@@ -165,16 +165,16 @@
    "bis": "2026-11-06"
   },
   "Schneefernerhaus": {
-   "faktor": 1.055,
-   "roh": 1.055,
-   "tage": 36,
+   "faktor": 1.056,
+   "roh": 1.057,
+   "tage": 37,
    "vorlaeufig": false,
-   "streuung": 0.161,
-   "klare_tage": 36,
+   "streuung": 0.163,
+   "klare_tage": 37,
    "teiltage": 0,
    "teiltage_verworfen": 4,
    "von": "2026-09-04",
-   "bis": "2026-12-29"
+   "bis": "2026-12-30"
   },
   "Schweinfurt_Wasserlosen": {
    "faktor": 0.8,

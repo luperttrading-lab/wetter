@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-29",
- "tage": 67,
+ "stand": "2026-12-30",
+ "tage": 68,
  "regel": "UV = Klarhimmel x Durchlass^p, p je Sonnenschein-Klasse; Regression ln(q)=p*ln(dl), ab 40 Punkten und r2 0.30. Die App liest p_gesamt (alle Klassen zusammen).",
  "klassen": {
   "voll": {
@@ -17,17 +17,17 @@
   }
  },
  "p_gesamt": {
-  "punkte": 33407,
+  "punkte": 33440,
   "p_roh": 0.653,
   "r2": 0.782,
   "fehler": 0.002,
   "dl_mittel": 0.548,
   "p": 0.653,
-  "tage": 67
+  "tage": 68
  },
  "kurve": {
-  "punkte": 41840,
-  "tage": 67,
+  "punkte": 41880,
+  "tage": 68,
   "kurve": [
    [
     0.085,
@@ -46,13 +46,13 @@
    ],
    [
     0.227,
-    0.362,
+    0.361,
     1945
    ],
    [
     0.275,
     0.417,
-    2079
+    2081
    ],
    [
     0.325,
@@ -61,23 +61,23 @@
    ],
    [
     0.375,
-    0.548,
-    2033
+    0.549,
+    2040
    ],
    [
     0.425,
     0.609,
-    2089
+    2091
    ],
    [
     0.476,
     0.657,
-    2119
+    2120
    ],
    [
     0.524,
     0.698,
-    2037
+    2042
    ],
    [
     0.574,
@@ -87,17 +87,17 @@
    [
     0.625,
     0.764,
-    1653
+    1657
    ],
    [
     0.675,
     0.787,
-    1510
+    1514
    ],
    [
     0.725,
     0.808,
-    1594
+    1598
    ],
    [
     0.774,
@@ -107,7 +107,7 @@
    [
     0.825,
     0.88,
-    1529
+    1530
    ],
    [
     0.876,
@@ -117,7 +117,7 @@
    [
     0.93,
     0.951,
-    2754
+    2757
    ],
    [
     0.978,
@@ -127,18 +127,18 @@
    [
     1.023,
     0.975,
-    5067
+    5074
    ]
   ],
   "band": 0.05,
   "min_n": 30,
   "guete": {
-   "tage": 61,
+   "tage": 62,
    "fehler_neu_pz": 12.9,
    "fehler_alt_pz": 13.2,
    "tagesbias_neu_pz": [
     -13.2,
-    1.3,
+    1.1,
     11.8
    ],
    "tagesbias_alt_pz": [
@@ -150,7 +150,7 @@
  },
  "p": {
   "voll": {
-   "punkte": 6761,
+   "punkte": 6764,
    "p": null,
    "p_roh": 0.604,
    "r2": 0.179,
@@ -158,7 +158,7 @@
    "dl_mittel": 0.882
   },
   "teils": {
-   "punkte": 8675,
+   "punkte": 8680,
    "p": 0.601,
    "p_roh": 0.601,
    "r2": 0.466,
@@ -166,7 +166,7 @@
    "dl_mittel": 0.691
   },
   "keine": {
-   "punkte": 19114,
+   "punkte": 19140,
    "p": 0.655,
    "p_roh": 0.655,
    "r2": 0.824,
@@ -175,7 +175,7 @@
   }
  },
  "tagesgang": {
-  "punkte": 10773,
+  "punkte": 10782,
   "stationen": 22,
   "steigung": -0.0055,
   "fehler": 0.0005,
@@ -186,30 +186,30 @@
  },
  "spitzen": {
   "voll": {
-   "punkte": 14205,
+   "punkte": 14211,
    "spitze": 1.034,
    "p90": 1.106,
    "max": 1.899
   },
   "teils": {
-   "punkte": 8820,
+   "punkte": 8821,
    "spitze": 1.082,
    "p90": 1.262,
    "max": 2.608
   },
   "keine": {
-   "punkte": 18144,
-   "spitze": 1.08,
+   "punkte": 18156,
+   "spitze": 1.079,
    "p90": 1.248,
    "max": 2.914
   }
  },
  "wolkenart": {
   "klar": {
-   "punkte": 5567,
+   "punkte": 5568,
    "spitze": 1.029,
    "p90": 1.095,
-   "sonnig_n": 4927,
+   "sonnig_n": 4928,
    "sonnig_spitze": 1.027,
    "sonnig_p90": 1.073,
    "q": 0.958,
@@ -228,10 +228,10 @@
    "sonne": 10.0
   },
   "mittel": {
-   "punkte": 5960,
+   "punkte": 5977,
    "spitze": 1.049,
-   "p90": 1.154,
-   "sonnig_n": 2692,
+   "p90": 1.153,
+   "sonnig_n": 2697,
    "sonnig_spitze": 1.042,
    "sonnig_p90": 1.13,
    "q": 0.793,
