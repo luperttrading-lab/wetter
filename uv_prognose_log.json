@@ -2101,6 +2101,17 @@
   }
  },
  "2027-01-02": {
+  "morgens": {
+   "erw": 0.4,
+   "erw_roh": 0.34,
+   "erw_tag": 0.4,
+   "erw_zeit": "2027-01-02T11:29:42.197Z",
+   "gueltig": true,
+   "klar": 0.53,
+   "mess": null,
+   "uhr": "01:09",
+   "version": "v7.35"
+  },
   "vortag": {
    "erw": 0.41,
    "erw_roh": 0.35,
